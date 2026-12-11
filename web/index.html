@@ -1195,6 +1195,56 @@ body.hh-mini .top-bell{padding:0}
   body.on-home .hh{margin-top:calc(-6px - 66px - env(safe-area-inset-top));padding-top:calc(74px + env(safe-area-inset-top))}
   body.on-home .top-av{box-shadow:0 0 0 2px rgba(255,255,255,.18)}
 }
+
+/* ---- sign-in motion (r12) ---- */
+.auth-glow{position:absolute;left:50%;width:100vw;margin-left:-50vw;top:0;height:330px;overflow:hidden;pointer-events:none;z-index:0}
+.auth-s0 .auth-glow{height:100%}
+.auth-in-wrap>*:not(.auth-glow){position:relative;z-index:1}
+.auth-x{position:absolute!important;z-index:3!important}
+.auth-glow i{position:absolute;top:-30%;left:0;width:2px;height:170%;border-radius:2px;background:linear-gradient(180deg,transparent,rgba(255,226,190,.95) 45%,rgba(255,190,140,.9) 55%,transparent);box-shadow:0 0 14px 3px rgba(242,160,107,.6),0 0 46px 14px rgba(242,140,80,.22);opacity:0;transform:translateX(-60px) rotate(24deg);animation:authStreak 7.5s cubic-bezier(.45,0,.25,1) 1.1s infinite}
+@keyframes authStreak{0%{opacity:0;transform:translateX(-60px) rotate(24deg)}5%{opacity:1}24%{opacity:.9}32%{opacity:0;transform:translateX(560px) rotate(24deg)}100%{opacity:0;transform:translateX(560px) rotate(24deg)}}
+.auth-glow b{position:absolute;width:280px;height:280px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,180,120,.38),transparent);animation:authDrift 9s ease-in-out infinite alternate}
+.auth-s0 .auth-glow b{top:12%;right:-60px;width:340px;height:340px}
+@keyframes authDrift{to{transform:translate(-70px,40px) scale(1.18)}}
+/* start screen: logo draws itself, then words rise */
+.auth.enter .auth-logo{animation:authTile .7s cubic-bezier(.2,1.35,.4,1) both}
+.auth.enter .auth-logo path{stroke:#FFF4E6;stroke-width:1.1;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0;animation:authDraw 1.15s cubic-bezier(.55,0,.3,1) .3s forwards,authFill .45s ease 1.2s forwards}
+@keyframes authTile{from{opacity:0;transform:scale(.6) rotate(-8deg)}}
+@keyframes authDraw{to{stroke-dashoffset:0}}
+@keyframes authFill{to{fill-opacity:1;stroke-width:0}}
+.auth-s0.enter .auth-hero>*:not(.auth-logo){animation:authRise .6s cubic-bezier(.2,.8,.2,1) calc(var(--d) + .9s) both}
+.auth-s0.enter .auth-actions>*{animation:authRise .6s cubic-bezier(.2,.8,.2,1) calc(var(--d) + 1.15s) both}
+@keyframes authRise{from{opacity:0;transform:translateY(18px)}}
+/* login / sign up: header drops in, sheet slides up, fields follow */
+.auth.enter .auth-top>*{animation:authDrop .55s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes authDrop{from{opacity:0;transform:translateY(-12px)}}
+.auth.enter .auth-form{animation:authSheet .7s cubic-bezier(.16,1,.3,1) .12s both}
+@keyframes authSheet{from{opacity:0;transform:translateY(70px)}}
+.auth.enter .auth-form>*{animation:authRise .5s cubic-bezier(.2,.8,.2,1) calc(var(--d) + .2s) both}
+/* switching Sign in <-> Sign up */
+.auth.swap .auth-top h2,.auth.swap .auth-top .auth-sub{animation:authFade .4s ease both}
+@keyframes authFade{from{opacity:0;transform:translateX(10px)}}
+.auth.swap .auth-form>*:not(.auth-tabs){animation:authRise .38s cubic-bezier(.2,.8,.2,1) var(--d) both}
+.auth-tabs{position:relative}
+.auth-tabs:before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 6px);border-radius:999px;background:var(--btn);box-shadow:0 4px 12px -4px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.auth-tabs.r:before{transform:translateX(calc(100% + 4px))}
+.auth-tabs button{position:relative;z-index:1}
+.auth-tabs button.on{background:transparent!important;box-shadow:none!important;color:var(--btn-ink)}
+.auth.swap .auth-tabs button{transition:color .3s .08s}
+.auth.swap .auth-tabs.r:before{animation:pillR .38s cubic-bezier(.3,1.3,.5,1)}
+.auth.swap .auth-tabs:not(.r):before{animation:pillL .38s cubic-bezier(.3,1.3,.5,1)}
+@keyframes pillR{from{transform:translateX(0)}}
+@keyframes pillL{from{transform:translateX(calc(100% + 4px))}}
+/* fields light up when focused */
+.auth .auth-f .field{transition:border-color .2s,box-shadow .25s}
+.auth .auth-f .field:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(196,87,47,.16)}
+.auth-ic{transition:color .2s,transform .25s}
+.auth-f:focus-within .auth-ic{color:var(--accent);transform:translateY(-50%) scale(1.1)}
+/* main button: soft shine passes over it */
+.auth-cta,.auth-go:not(.busy):not(.done){position:relative;overflow:hidden}
+.auth-cta:after,.auth-go:not(.busy):not(.done):after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:authShine 4.5s ease-in-out 2.2s infinite;pointer-events:none}
+@keyframes authShine{0%{left:-40%}22%,100%{left:120%}}
+@media (prefers-reduced-motion:reduce){.auth *,.auth *:before,.auth *:after{animation:none!important}.auth .auth-logo path{fill-opacity:1!important;stroke-width:0!important}.auth-glow i{display:none}}
 </style>
 </head>
 <body>
@@ -1966,7 +2016,7 @@ function renderAuth(){
   document.body.classList.add('auth-open');
   let el=document.getElementById('auth');
   if(!el){el=document.createElement('div');el.id='auth';document.body.appendChild(el);}
-  const sc=AV.screen,busy=AV.busy;el.className='auth'+(sc==='start'?' auth-s0':'');
+  const sc=AV.screen,busy=AV.busy,pv=AV._sc;const mode=pv===sc?'':((pv==='login'&&sc==='signup')||(pv==='signup'&&sc==='login'))?' swap':' enter';AV._sc=sc;el.className='auth'+(sc==='start'?' auth-s0':'')+mode;
   const logo=(document.querySelector('.top .logo')||{}).innerHTML||'';
   const ic=n=>'<span class="auth-ic">'+svg(n,18,1.9)+'</span>';
   const gBtn='<button class="btn btn-block auth-g" data-action="authGoogle"'+(busy?' disabled':'')+'>'+G_ICON+'<span>Continue with Google</span></button>';
@@ -1985,7 +2035,7 @@ function renderAuth(){
     const head=sc==='signup'?['Create your account','Your alarms, timetable and progress are backed up, so you never lose them.']:fg?['Reset password','Enter your email and we’ll send you a link to set a new password.']:['Welcome back','Log in to pick up where your plan left off.'];
     h=close+'<div class="auth-top"><button class="auth-back" data-action="authGo" data-s="'+(fg?'login':'start')+'" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>'
       +'<div class="auth-brand"><span class="auth-mini">'+logo+'</span>Strivo</div><h2>'+head[0]+'</h2><p class="auth-sub">'+head[1]+'</p></div><div class="auth-form">';
-    if(!fg)h+='<div class="theme-seg wide auth-tabs">'+[['login','Sign in'],['signup','Sign up']].map(([k,l])=>'<button class="'+(sc===k?'on':'')+'" data-action="authGo" data-s="'+k+'">'+l+'</button>').join('')+'</div>';
+    if(!fg)h+='<div class="theme-seg wide auth-tabs'+(sc==='signup'?' r':'')+'">'+[['login','Sign in'],['signup','Sign up']].map(([k,l])=>'<button class="'+(sc===k?'on':'')+'" data-action="authGo" data-s="'+k+'">'+l+'</button>').join('')+'</div>';
     h+=err+(AV.msg?'<div class="auth-ok" role="status">'+esc(AV.msg)+'</div>':'');
     if(sc==='signup')h+=nameF+email+pass('new-password');
     else if(sc==='login')h+=email+pass('current-password')+'<div class="auth-forgot"><button class="link" data-action="authGo" data-s="forgot">Forgot password?</button></div>';
@@ -1994,9 +2044,13 @@ function renderAuth(){
     if(!fg)h+='<div class="auth-or"><span>or continue with</span></div>'+gBtn;
     h+='<p class="auth-alt">'+(sc==='signup'?'Already have an account? <button class="link" data-action="authGo" data-s="login">Log in</button>':sc==='login'?'New here? <button class="link" data-action="authGo" data-s="signup">Create an account</button>':'<button class="link" data-action="authGo" data-s="login">Back to log in</button>')+'</p></div>';
   }
-  el.innerHTML='<div class="auth-in-wrap auth-'+sc+'">'+h+'</div>';
+  el.innerHTML='<div class="auth-in-wrap auth-'+sc+'"><div class="auth-glow" aria-hidden="true"><i></i><b></b></div>'+h+'</div>';
+  if(mode){const lp=el.querySelector('.auth-logo path');if(lp)lp.setAttribute('pathLength','1');
+    el.querySelectorAll('.auth-hero>*,.auth-actions>*,.auth-top>*,.auth-form>*').forEach((n,i,a)=>{n.style.setProperty('--d',(mode===' swap'?i*0.035:0.18+i*0.055).toFixed(3)+'s');});
+    if(mode===' enter')el.scrollTop=0;
+    clearTimeout(AV._at);AV._at=setTimeout(()=>{el.classList.remove('enter','swap');},1800);}
 }
-function closeAuth(){document.body.classList.remove('auth-open');const el=document.getElementById('auth');if(el)el.remove();}
+function closeAuth(){AV._sc=null;document.body.classList.remove('auth-open');const el=document.getElementById('auth');if(el)el.remove();}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('auth-in')){e.preventDefault();authSubmit();}});
 
 /* ---- Settings: account card ---- */
