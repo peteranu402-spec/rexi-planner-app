@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.webkit.JsResult;
 
-/** Safety net: if the page ever opens a browser alert/confirm, show it as a plain "Rexi Rise" dialog
+/** Safety net: if the page ever opens a browser alert/confirm, show it as a plain "Strivo" dialog
  *  instead of Android's "The page at file:// says" box. */
 final class JsDialogs {
     private JsDialogs() {

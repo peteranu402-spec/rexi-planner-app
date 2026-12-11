@@ -66,7 +66,7 @@ jobs:
           retention-days: 14
 
       - name: Name the APK
-        run: cp app/build/outputs/apk/release/app-release.apk "RexiPlanner-1.0.${{ github.run_number }}.apk"
+        run: cp app/build/outputs/apk/release/app-release.apk "Strivo-1.0.${{ github.run_number }}.apk"
 
       - name: Package source ZIP
         run: git archive --format=zip --output="rexi-planner-app-source.zip" HEAD
@@ -75,9 +75,9 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Rexi Planner 1.0.${{ github.run_number }}
+          name: Strivo 1.0.${{ github.run_number }}
           files: |
-            RexiPlanner-1.0.${{ github.run_number }}.apk
+            Strivo-1.0.${{ github.run_number }}.apk
             rexi-planner-app-source.zip
           make_latest: true
           body: |

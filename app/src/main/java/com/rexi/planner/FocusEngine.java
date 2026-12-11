@@ -138,7 +138,7 @@ final class FocusEngine {
         if (updated > 0 && System.currentTimeMillis() - updated > 8L * 3600_000L) return false;
         String lock = o.optString("lock");
         if ("pin".equals(lock)) {
-            // Strict lock: everything is blocked except Rexi Rise, calls, the keyboard, system dialogs and allowed apps.
+            // Strict lock: everything is blocked except Strivo, calls, the keyboard, system dialogs and allowed apps.
             if (strictAlwaysAllowed(c).contains(pkg)) return false;
             if (pkg.equals(currentKeyboard(c))) return false;
             JSONArray allowed = o.optJSONArray("allowed");
