@@ -88,7 +88,7 @@ final class StudyOverlay {
         TextView icon = text("📖", 54, false, Color.WHITE);
         title = text("", 30, true, Color.WHITE);
         subtitle = text("", 16, false, 0xCCFFFFFF);
-        TextView hint = text("If the button doesn't open it, tap the Rexi Rise notification.", 13, false, 0x80FFFFFF);
+        TextView hint = text("If the button doesn't open it, tap the Strivo notification.", 13, false, 0x80FFFFFF);
         timeLeft = text("", 40, true, 0xFFE2734A);
         quote = text("", 15, false, 0x99FFFFFF);
         quote.setTypeface(quote.getTypeface(), android.graphics.Typeface.ITALIC);

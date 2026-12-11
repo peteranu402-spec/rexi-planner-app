@@ -1,7 +1,7 @@
 {
-  "name": "Rexi Rise",
-  "short_name": "Rexi Rise",
-  "description": "Wake up. Focus. Rise. Mission alarms, a focus study timer and your semester planner.",
+  "name": "Strivo",
+  "short_name": "Strivo",
+  "description": "Plan your semester, study with focus and wake up on time with mission alarms.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

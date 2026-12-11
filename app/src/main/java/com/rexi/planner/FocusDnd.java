@@ -10,7 +10,7 @@ import org.json.JSONObject;
 /**
  * "Silence notifications while studying": during study time (not breaks) the phone goes into
  * Do Not Disturb that only lets calls (any caller, plus repeat callers) and alarms through.
- * Alarms stay allowed so wake-up alarms and Rexi Rise's own break / goal alerts still sound.
+ * Alarms stay allowed so wake-up alarms and Strivo's own break / goal alerts still sound.
  * The user's previous Do Not Disturb setting is saved and put back when study time stops.
  * Needs "Do Not Disturb access" (notification policy access); without it nothing changes.
  */

@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rexi Rise</title>
+<title>Strivo</title>
+<meta name="claude:search" content="Strivo is a semester study planner app with a focus timer, a weekly timetable, course goals, a school calendar that counts down the weeks to exams, and wake-up alarms that need a mission to stop. You plan study blocks, start timed focus sessions, track a streak and set mission alarms. It has a warm terracotta and cream mobile look with a gradient hero, rounded sheets, pill buttons, a floating tab bar, sign-in screens and a dark mode.">
 <meta name="description" content="Plan your semester, focus with a study timer, and wake up on time with mission alarms.">
 <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Rexi Rise">
+<meta name="apple-mobile-web-app-title" content="Strivo">
 <script>try{var o=JSON.parse(localStorage.getItem("sem-planner-v4"))||{},t=o.themeChosen?o.theme:"light";if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -1009,12 +1010,197 @@ body.auth-open .app,body.auth-open #fab{display:none!important}
 @keyframes spPop{0%{transform:scale(.5)}60%{transform:scale(1.1)}80%{transform:scale(.97)}100%{transform:scale(1)}}
 @keyframes spLoad{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important;opacity:1!important;transform:none!important}}
+/* ===== v15 layout redesign in the Rexi colours: gradient hero, overlapping sheet, pill controls, floating tab bar ===== */
+:root{--grad:radial-gradient(90% 60% at 85% 5%,rgba(242,160,107,.45),transparent 60%),linear-gradient(180deg,#221C17 0%,#5A2A17 55%,#C4572F 100%);--r:22px;--r-sm:14px}
+.card{border-radius:22px}
+/* pill buttons and controls */
+.btn,.btn-ghost,.btn-dashed{border-radius:999px}
+.theme-seg,.lvl-seg{border-radius:999px;padding:4px}
+.theme-seg button,.lvl-seg button{border-radius:999px}
+.field{border-radius:16px}
+.sheet{border-radius:30px 30px 0 0}
+@media (min-width:700px){.sheet{border-radius:30px}}
+.alarm-design .sheet-foot>.btn-block{border-radius:999px}
+/* floating tab bar + round action button */
+.fab{box-shadow:0 14px 28px -10px rgba(40,28,16,.55)}
+@media (max-width:899px){
+  nav.tabs{left:14px;right:90px;bottom:calc(12px + env(safe-area-inset-bottom));padding:6px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 94%,transparent);box-shadow:0 14px 34px -12px rgba(40,28,16,.35)}
+  .tabs-inner{max-width:none}
+  .tab{border-radius:999px;padding:7px 2px 6px;gap:2px;font-size:10.5px}
+  .tab .pill{padding:0;background:none!important}
+  .tab.on{background:var(--accent-soft);color:var(--accent)}
+  .fab{right:14px;bottom:calc(12px + env(safe-area-inset-bottom));width:62px;height:62px}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+/* home: gradient hero, glass goal card, overlapping sheet */
+.hh{position:relative;overflow:hidden;margin:-6px -20px 0;padding:8px 24px 66px;background:var(--grad);color:#F7F0E6;text-align:center}
+.hh-k{font:500 14px var(--sans);color:rgba(247,240,230,.72);margin-top:8px}
+.hh-big{font:700 clamp(50px,16vw,66px)/1.05 var(--sans);letter-spacing:-.04em;margin-top:6px;font-variant-numeric:tabular-nums}
+.hh-big small{font-size:.5em;font-weight:700;color:rgba(247,240,230,.55);margin-left:2px;letter-spacing:-.02em}
+.hh-chip{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);font:500 12.5px var(--sans)}
+.hh-card{margin:22px auto 0;max-width:420px;text-align:left;padding:16px 18px;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hh-row{display:flex;justify-content:space-between;gap:10px;font:500 13.5px var(--sans);color:rgba(247,240,230,.85)}
+.hh-row b{color:#fff;font-weight:700}
+.hh-row.sm{font-size:12px;color:rgba(247,240,230,.65);margin-top:9px}
+.hh-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.18);margin-top:10px;overflow:hidden}
+.hh-bar i{display:block;height:100%;border-radius:99px;background:#F7F0E6;transition:width .4s}
+.home-sheet{position:relative;z-index:1;margin:-58px -20px 0;padding:20px 20px 0;background:var(--bg);border-radius:30px 30px 0 0;display:flex;flex-direction:column;gap:20px}
+.hq{display:flex;gap:10px}
+.hq-b,.hq-i{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14.5px var(--sans);box-shadow:var(--shadow);white-space:nowrap}
+.hq-b{flex:1;min-width:0;padding:0 14px}
+.hq-b.pri{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.hq-i{width:52px;flex:none;color:var(--muted)}
+.hq-b:active,.hq-i:active{transform:scale(.97)}
+.quote-card{padding:18px 20px}
+.quote-card .label{color:var(--accent)}
+.quote-card p{margin:8px 0 0;font:700 19px/1.38 var(--display);color:var(--ink);text-wrap:pretty}
+@media (max-width:640px){body.on-home .top{background:#221C17;color:#F7F0E6;-webkit-backdrop-filter:none;backdrop-filter:none}body.on-home .eyebrow{color:#E8925F}}
+@media (min-width:641px){.hh{margin:0;border-radius:30px}.home-sheet{margin:-58px 14px 0;border-radius:30px}}
+/* sign-in screens */
+.auth{background:radial-gradient(90% 260px at 85% 0,rgba(242,160,107,.4),transparent 70%) top/100% 330px no-repeat,linear-gradient(180deg,#221C17 0,#5A2A17 190px,#A84A28 330px) top/100% 330px no-repeat,var(--bg)}
+.auth.auth-s0{background:var(--grad);color:#F7F0E6}
+.auth-s0 .auth-hero h1{color:#fff}
+.auth-s0 .auth-hero p{color:rgba(247,240,230,.75)}
+.auth-s0 .auth-logo{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);box-shadow:0 20px 40px -14px rgba(0,0,0,.5)}
+.auth-cta{background:#fff;color:#221C17;border:0}
+.auth-s0 .auth-g{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.3)!important}
+.auth-s0 .auth-alt{color:rgba(247,240,230,.75)}.auth-s0 .auth-alt .link{color:#fff}
+.auth-s0 .auth-err{background:rgba(255,255,255,.14);color:#fff}
+.auth-x{position:absolute;right:18px;top:calc(env(safe-area-inset-top) + 18px);z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.auth-top{color:#F7F0E6}
+.auth-back{background:rgba(255,255,255,.14);color:#fff}
+.auth-brand{display:flex;align-items:center;gap:9px;font:700 15px var(--sans);color:#fff}
+.auth-mini{width:30px;height:30px;border-radius:9px;background:linear-gradient(160deg,#F2A06B,#C4572F);display:grid;place-items:center;flex:none}
+.auth-mini svg{width:22px;height:22px}
+.auth-top h2{font:700 30px/1.15 var(--display);letter-spacing:-.01em;margin:16px 0 6px;color:#fff}
+.auth-top .auth-sub{color:rgba(247,240,230,.75);margin:0}
+.auth-form{position:relative;margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:18px 18px 16px;box-shadow:0 24px 50px -24px rgba(40,28,16,.45)}
+.auth-tabs{margin-bottom:4px}
+.auth-f{position:relative}
+.auth-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint);display:grid;pointer-events:none}
+.auth-f .field{padding-left:44px}
+.auth-or span{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.auth-g{border-radius:999px}
+.auth-form .auth-alt{margin-top:16px}
+/* ===== v15.1: swipe rows, trend chip, collapsing hero, recent sessions, animated sign-in ===== */
+.sw{position:relative;border-radius:22px;overflow:hidden;isolation:isolate}
+.sw-acts{position:absolute;top:0;right:0;bottom:0;display:flex;z-index:0}
+.sw-b{width:76px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 12px var(--sans);color:#fff;padding:0}
+.sw-b.ed{background:var(--btn);color:var(--btn-ink)}
+.sw-b.del{background:#D64545}
+.sw-row{position:relative;z-index:1;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.card.plan .sw{border-radius:0}
+.card.plan>.sw+.sw{border-top:1px solid var(--line)}
+.card.plan .sw .plan-row{border-top:0;background:var(--surface)}
+.ses-ic{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);flex:none}
+.hh-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hh-chips .hh-chip{margin-top:0}
+.hh-chip.up svg{color:#9FE3B5}.hh-chip.down svg{color:#FFB4A8}
+.top-mini{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;flex:none}
+.top-mini b{font:700 18px var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.top-mini small{font:500 11.5px var(--sans);opacity:.7}
+body.on-home.hh-mini .top-mini{opacity:1;transform:none}
+.auth-go{display:flex}
+.auth-go.busy,.auth-go.done{width:54px;height:54px;padding:0;margin-left:auto;margin-right:auto;border-radius:50%;animation:goShrink .32s cubic-bezier(.2,.8,.2,1)}
+.auth-go.done{background:#2E9E5B!important;color:#fff;border-color:#2E9E5B;animation:goPop .4s cubic-bezier(.2,1.6,.4,1)}
+.spin{width:22px;height:22px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+@keyframes goShrink{from{width:100%;border-radius:999px}to{width:54px;border-radius:50%}}
+@keyframes goPop{from{transform:scale(.6)}to{transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ===== v15.2: count-up, bar fill, header avatar and bell ===== */
+.view.enter .hh-bar i,.view.enter .bc-bar i{animation:barIn 1s cubic-bezier(.2,.8,.2,1) both}
+.view.enter .chart .b i{animation:barUp .9s cubic-bezier(.2,.8,.2,1) both}
+.view.enter .chart .col:nth-child(3) .b i{animation-delay:.04s}.view.enter .chart .col:nth-child(4) .b i{animation-delay:.08s}.view.enter .chart .col:nth-child(5) .b i{animation-delay:.12s}.view.enter .chart .col:nth-child(6) .b i{animation-delay:.16s}.view.enter .chart .col:nth-child(7) .b i{animation-delay:.2s}.view.enter .chart .col:nth-child(8) .b i{animation-delay:.24s}
+body.boot .view.enter .hh-bar i,body.boot .view.enter .bc-bar i,body.boot .view.enter .chart .b i{animation-delay:1.15s}
+@keyframes barIn{from{width:0}}@keyframes barUp{from{height:0}}
+.top-av{width:40px;height:40px;border-radius:50%;border:0;padding:0;flex:none;display:grid;place-items:center;font:700 17px var(--sans);color:#fff;background:linear-gradient(160deg,#F2A06B,#C4572F);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px color-mix(in srgb,var(--brand) 55%,transparent)}
+.top-av[hidden]{display:none}
+.top-right{display:flex;align-items:center;gap:10px;flex:none}
+.top-bell{height:40px;min-width:40px;padding:0 12px 0 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 13px var(--sans);white-space:nowrap}
+.top-bell:active{transform:scale(.95)}
+body.hh-mini .top-bell span{display:none}
+body.hh-mini .top-bell{padding:0}
+@media (max-width:640px){body.on-home .top-bell{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#F7F0E6}body.on-home .top-av{box-shadow:0 0 0 2px #221C17,0 0 0 3.5px rgba(242,160,107,.7)}}
+/* ===== v15.3: school calendar countdown ===== */
+.term-card{display:block;width:100%;text-align:left;padding:18px 20px;border:0;background:var(--grad);color:#F7F0E6;box-shadow:0 18px 36px -18px rgba(40,28,16,.55)}
+.term-card .label{color:#F2A06B}
+.term-card .chev{color:rgba(247,240,230,.6)}
+.tc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tc-big{font:700 clamp(40px,12vw,52px)/1.05 var(--sans);letter-spacing:-.035em;margin-top:8px;font-variant-numeric:tabular-nums}
+.tc-big small{font-size:.42em;font-weight:700;color:rgba(247,240,230,.6);margin-left:3px;letter-spacing:0}
+.tc-lbl{font:500 14px var(--sans);color:rgba(247,240,230,.78);margin-top:2px}
+.tc-weeks{display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}
+.tc-weeks i{flex:1 0 9px;max-width:18px;height:9px;border-radius:99px;background:rgba(255,255,255,.18)}
+.tc-weeks i.past{background:rgba(247,240,230,.85)}
+.tc-weeks i.now{background:#F2A06B;box-shadow:0 0 0 2px rgba(242,160,107,.35)}
+.tc-weeks i.ex{background:#FF7A6B}
+.tc-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font:500 12.5px var(--sans);color:rgba(247,240,230,.72)}
+.tc-next{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font:500 13.5px var(--sans);color:rgba(247,240,230,.85)}
+.tc-next svg{color:#F2A06B;flex:none}.tc-next b{color:#fff}
+.term-empty{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border:1.5px dashed var(--line);background:var(--surface);box-shadow:none}
+.te-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+.te-tx{flex:1;min-width:0}.te-tx b{display:block;font-size:15px}.te-tx span{font-size:13px;color:var(--muted)}
+.date-in{width:auto;max-width:170px;padding:9px 11px;font-size:14px}
+.ev-row{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 16px}
+.ev-main{flex:1;min-width:0}
+.ev-name{font:600 15px var(--sans)}
+.ev-when{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+@media (max-width:420px){.ev-row{flex-wrap:wrap}.ev-main{flex-basis:calc(100% - 44px)}.ev-row .date-in{max-width:none;flex:1}}
+/* ===== v15.4: empty-state icons, calendar date picker ===== */
+.ne-ic{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:6px;box-shadow:0 0 0 8px color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+.date-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);font:600 14px var(--sans);white-space:nowrap;flex:none}
+.date-btn svg{color:var(--accent);flex:none}
+.date-btn.empty{color:var(--muted);border-style:dashed;background:transparent}
+.dp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.dp-head b{font:700 18px var(--sans)}
+.dp-nav{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;padding:0}
+.dp-nav svg{transform:rotate(90deg)}.dp-nav.nx svg{transform:rotate(-90deg)}
+.dp-wk,.dp-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.dp-wk span{font:700 11.5px var(--sans);color:var(--faint);padding:4px 0}
+.dp-d{position:relative;width:100%;aspect-ratio:1;max-height:50px;border:0;border-radius:14px;background:none;color:var(--ink);font:600 15px var(--sans);display:grid;place-items:center;padding:0;font-variant-numeric:tabular-nums}
+.dp-d.term{background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.dp-d.exam{background:color-mix(in srgb,#D64545 16%,transparent);color:#B83A3A}
+.dp-d.today{box-shadow:inset 0 0 0 2px var(--brand)}
+.dp-d.sel{background:var(--btn);color:var(--btn-ink);box-shadow:none;border-radius:50%}
+.dp-d.mark::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--brand)}
+.dp-d.sel.mark::after{background:var(--btn-ink)}
+.dp-d:active{transform:scale(.92)}
+.dp-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:14px}
+.dp-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lg-term{background:color-mix(in srgb,var(--brand) 25%,transparent)}.lg-exam{background:color-mix(in srgb,#D64545 35%,transparent)}.lg-mark{background:var(--brand);border-radius:50%!important}.lg-today{box-shadow:inset 0 0 0 2px var(--brand)}
+.dp-sel{margin:10px 0 0;font-size:13.5px;color:var(--muted)}.dp-sel b{color:var(--ink)}
+.dp-foot{display:flex;gap:10px;width:100%}.dp-foot .btn{flex:1}
+:root[data-theme="dark"] .dp-d.exam{color:#FF8A8A}
+/* ===== v16: Today / Alarms / Plan / Progress ===== */
+.hq-full{width:100%;flex:none}
+.next-row,.sched-empty{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px}
+.nr-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+.nr-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.nr-tx b{font:700 17px/1.25 var(--sans);color:var(--ink)}.nr-tx b small{font:500 13px var(--sans);color:var(--muted);margin-left:4px}
+.nr-tx>span:not(.label){font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sched-empty{border:1.5px dashed var(--line);background:transparent;box-shadow:none}
+.header-tap,.top .brand{cursor:pointer}
+@media (max-width:899px){nav.tabs{right:14px}body.has-fab nav.tabs{right:90px}}
+.course-foot{padding-left:6px;align-items:center}
+.course-code{max-width:170px;padding:9px 12px;font-size:14px}
+.ring-logo{width:132px;height:132px;border-radius:38px;background:linear-gradient(160deg,#F2A06B,#C4572F);display:grid;place-items:center;box-shadow:0 24px 50px -18px rgba(196,87,47,.7);animation:bob 3.2s ease-in-out infinite}
+.ring-logo svg{width:100px;height:100px}
+.ring-logo.done{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.ring-logo.sm{width:72px;height:72px;border-radius:22px;animation:none}.ring-logo.sm svg{width:56px;height:56px}
+@media (prefers-reduced-motion:reduce){.ring-logo{animation:none}}
+/* ===== v16.1: Today header sits on the gradient ===== */
+@media (max-width:640px){
+  body.on-home .top{background:transparent;transition:background .25s}
+  body.on-home.scrolled .top{background:rgba(34,28,23,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  body.on-home .hh{margin-top:calc(-6px - 66px - env(safe-area-inset-top));padding-top:calc(74px + env(safe-area-inset-top))}
+  body.on-home .top-av{box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+}
 </style>
 </head>
 <body>
-<div id="splash" aria-label="Rexi Rise is loading" role="status">
+<div id="splash" aria-label="Strivo is loading" role="status">
   <div class="sp-center">
-    <div class="sp-logo"><svg viewBox="27 28 54 56" width="64" height="64" fill="none" aria-hidden="true"><g class="sp-sunwrap"><circle cx="54" cy="56" r="13" fill="#FFF4E6"/></g><g class="sp-rays" stroke="#FFF4E6" stroke-width="3.6" stroke-linecap="round"><path d="M54 37.5V31.5M40.9 42.9 36.7 38.7M67.1 42.9 71.3 38.7M35.5 56H29.5M72.5 56H78.5"/></g><path d="M54 64C46.5 58.8 38.6 58 31 60.6V78.6C38.6 76 46.5 76.8 54 82ZM54 64C61.5 58.8 69.4 58 77 60.6V78.6C69.4 76 61.5 76.8 54 82Z" fill="#221C17"/></svg></div>
+    <div class="sp-logo"><svg viewBox="16 16 76 76" width="64" height="64" fill="none" aria-hidden="true"><path fill="#FFF4E6" d="M22.32,76.07C21.78,75.84 21.53,75.23 21.41,73.86C21.16,71.07 21.95,67.43 24.10,61.48C26.73,54.16 29.37,49.99 33.08,47.24C33.90,46.63 34.59,46.22 35.91,45.56L36.96,45.04L36.96,43.71C36.96,42.17 37.07,41.70 37.53,41.08C37.86,40.66 37.94,40.59 38.38,40.29C40.06,39.18 43.20,39.87 44.08,41.55C44.36,42.07 44.35,42.96 44.05,43.52C43.61,44.37 42.54,45.10 41.36,45.36C40.10,45.64 40.01,45.67 39.99,45.86C39.94,46.16 40.41,46.30 41.66,46.37C42.84,46.44 47.76,46.33 49.38,46.21C54.66,45.79 54.89,45.74 61.03,43.52C66.31,41.62 71.97,39.38 72.62,38.94C73.23,38.52 73.12,38.34 72.14,38.12C70.48,37.75 69.33,36.68 69.07,35.23C68.95,34.62 69.02,34.14 69.32,33.52C70.17,31.76 72.94,31.26 74.61,32.56C75.19,33.00 75.69,33.74 75.96,34.57C76.17,35.18 76.18,35.33 76.19,36.54C76.19,37.60 76.22,37.87 76.31,37.93C76.38,37.97 76.95,38.17 77.59,38.37C81.25,39.53 83.76,41.65 85.42,44.97C85.88,45.88 86.47,47.64 86.60,48.47C86.75,49.39 86.66,51.64 86.44,52.74C86.07,54.62 85.31,56.41 84.57,57.14C83.75,57.96 82.98,57.83 82.98,56.86C82.98,56.71 83.07,56.28 83.18,55.90C83.48,54.86 83.57,54.15 83.52,53.16C83.41,51.11 82.71,49.07 81.78,48.12C81.20,47.52 80.96,47.49 80.78,47.99C80.71,48.18 80.60,48.66 80.53,49.06C80.10,51.46 79.07,54.24 77.87,56.17C75.69,59.68 73.06,61.85 65.14,66.65C60.77,69.29 58.18,71.02 55.89,72.84C55.34,73.28 54.63,73.81 54.32,74.02C53.19,74.78 51.95,75.29 51.47,75.18C51.14,75.11 50.82,74.72 50.82,74.37C50.82,73.76 51.24,73.29 53.28,71.56C54.85,70.22 56.54,68.69 58.40,66.90C61.65,63.79 62.71,62.81 63.68,61.97C64.23,61.50 65.22,60.65 65.89,60.07C68.06,58.22 68.66,57.58 68.51,57.29C68.40,57.08 67.96,57.09 67.27,57.30C65.18,57.94 59.84,60.28 57.70,61.49C56.37,62.25 56.07,62.37 55.55,62.42C54.98,62.47 54.72,62.36 54.60,61.99C54.41,61.43 54.79,60.54 55.73,59.31C56.96,57.70 58.07,56.66 59.47,55.79C60.84,54.94 63.18,53.89 65.46,53.10C68.61,52.01 70.69,51.11 71.52,50.48C72.05,50.08 72.58,49.42 72.71,49.00C72.77,48.81 72.81,48.26 72.81,47.77C72.81,46.96 72.79,46.85 72.58,46.41C72.04,45.31 70.64,44.88 68.17,45.08C65.88,45.26 63.80,45.71 58.86,47.09C55.07,48.15 54.33,48.31 50.38,48.90C47.22,49.37 43.53,50.15 41.78,50.71C39.33,51.49 37.62,52.42 36.45,53.58C35.61,54.41 35.22,55.30 35.48,55.78C35.67,56.15 36.01,56.20 38.20,56.22C40.37,56.24 41.29,56.33 42.35,56.66C43.63,57.05 44.64,57.81 45.08,58.71C45.28,59.10 45.32,59.31 45.34,59.95C45.38,60.93 45.19,61.69 44.63,62.75C44.00,63.95 43.40,64.72 41.98,66.15C39.57,68.57 36.72,70.62 35.56,70.78C35.29,70.81 35.21,70.79 35.03,70.61C34.55,70.13 34.85,69.47 36.28,67.81C38.63,65.08 39.75,63.13 39.63,61.95C39.56,61.24 39.16,60.99 38.08,60.99C36.68,60.99 34.82,61.52 32.94,62.44C31.56,63.12 30.73,63.74 29.56,64.95C27.68,66.90 26.14,69.51 24.44,73.66C23.90,74.97 23.52,75.66 23.20,75.95C22.90,76.21 22.70,76.24 22.32,76.07Z"/></svg></div>
     <div class="sp-bar"><i></i></div>
   </div>
 </div>
@@ -1024,11 +1210,12 @@ var t0=Date.now(),done=false;function hide(){if(done)return;done=true;var wait=M
 window.addEventListener('load',hide);setTimeout(hide,3200);})();</script>
 <div class="app">
   <header class="top">
-    <div class="brand">
-      <div class="logo"><svg viewBox="27 28 54 56" fill="none" aria-hidden="true"><circle cx="54" cy="56" r="13" fill="#FFF4E6"/><g stroke="#FFF4E6" stroke-width="3.6" stroke-linecap="round"><path d="M54 37.5V31.5M40.9 42.9 36.7 38.7M67.1 42.9 71.3 38.7M35.5 56H29.5M72.5 56H78.5"/></g><path d="M54 64C46.5 58.8 38.6 58 31 60.6V78.6C38.6 76 46.5 76.8 54 82ZM54 64C61.5 58.8 69.4 58 77 60.6V78.6C69.4 76 61.5 76.8 54 82Z" fill="#221C17"/></svg></div>
-      <div style="min-width:0"><div class="eyebrow">Rexi Academy</div><div class="title" id="screenTitle">Rexi Rise</div></div>
+    <div class="brand" data-action="tab" data-tab="settings" role="button" tabindex="0" aria-label="Settings">
+      <button class="top-av" id="topAv" data-action="tab" data-tab="settings" aria-label="Settings" hidden></button>
+      <div class="logo"><svg viewBox="16 16 76 76" fill="none" aria-hidden="true"><path fill="#FFF4E6" d="M22.32,76.07C21.78,75.84 21.53,75.23 21.41,73.86C21.16,71.07 21.95,67.43 24.10,61.48C26.73,54.16 29.37,49.99 33.08,47.24C33.90,46.63 34.59,46.22 35.91,45.56L36.96,45.04L36.96,43.71C36.96,42.17 37.07,41.70 37.53,41.08C37.86,40.66 37.94,40.59 38.38,40.29C40.06,39.18 43.20,39.87 44.08,41.55C44.36,42.07 44.35,42.96 44.05,43.52C43.61,44.37 42.54,45.10 41.36,45.36C40.10,45.64 40.01,45.67 39.99,45.86C39.94,46.16 40.41,46.30 41.66,46.37C42.84,46.44 47.76,46.33 49.38,46.21C54.66,45.79 54.89,45.74 61.03,43.52C66.31,41.62 71.97,39.38 72.62,38.94C73.23,38.52 73.12,38.34 72.14,38.12C70.48,37.75 69.33,36.68 69.07,35.23C68.95,34.62 69.02,34.14 69.32,33.52C70.17,31.76 72.94,31.26 74.61,32.56C75.19,33.00 75.69,33.74 75.96,34.57C76.17,35.18 76.18,35.33 76.19,36.54C76.19,37.60 76.22,37.87 76.31,37.93C76.38,37.97 76.95,38.17 77.59,38.37C81.25,39.53 83.76,41.65 85.42,44.97C85.88,45.88 86.47,47.64 86.60,48.47C86.75,49.39 86.66,51.64 86.44,52.74C86.07,54.62 85.31,56.41 84.57,57.14C83.75,57.96 82.98,57.83 82.98,56.86C82.98,56.71 83.07,56.28 83.18,55.90C83.48,54.86 83.57,54.15 83.52,53.16C83.41,51.11 82.71,49.07 81.78,48.12C81.20,47.52 80.96,47.49 80.78,47.99C80.71,48.18 80.60,48.66 80.53,49.06C80.10,51.46 79.07,54.24 77.87,56.17C75.69,59.68 73.06,61.85 65.14,66.65C60.77,69.29 58.18,71.02 55.89,72.84C55.34,73.28 54.63,73.81 54.32,74.02C53.19,74.78 51.95,75.29 51.47,75.18C51.14,75.11 50.82,74.72 50.82,74.37C50.82,73.76 51.24,73.29 53.28,71.56C54.85,70.22 56.54,68.69 58.40,66.90C61.65,63.79 62.71,62.81 63.68,61.97C64.23,61.50 65.22,60.65 65.89,60.07C68.06,58.22 68.66,57.58 68.51,57.29C68.40,57.08 67.96,57.09 67.27,57.30C65.18,57.94 59.84,60.28 57.70,61.49C56.37,62.25 56.07,62.37 55.55,62.42C54.98,62.47 54.72,62.36 54.60,61.99C54.41,61.43 54.79,60.54 55.73,59.31C56.96,57.70 58.07,56.66 59.47,55.79C60.84,54.94 63.18,53.89 65.46,53.10C68.61,52.01 70.69,51.11 71.52,50.48C72.05,50.08 72.58,49.42 72.71,49.00C72.77,48.81 72.81,48.26 72.81,47.77C72.81,46.96 72.79,46.85 72.58,46.41C72.04,45.31 70.64,44.88 68.17,45.08C65.88,45.26 63.80,45.71 58.86,47.09C55.07,48.15 54.33,48.31 50.38,48.90C47.22,49.37 43.53,50.15 41.78,50.71C39.33,51.49 37.62,52.42 36.45,53.58C35.61,54.41 35.22,55.30 35.48,55.78C35.67,56.15 36.01,56.20 38.20,56.22C40.37,56.24 41.29,56.33 42.35,56.66C43.63,57.05 44.64,57.81 45.08,58.71C45.28,59.10 45.32,59.31 45.34,59.95C45.38,60.93 45.19,61.69 44.63,62.75C44.00,63.95 43.40,64.72 41.98,66.15C39.57,68.57 36.72,70.62 35.56,70.78C35.29,70.81 35.21,70.79 35.03,70.61C34.55,70.13 34.85,69.47 36.28,67.81C38.63,65.08 39.75,63.13 39.63,61.95C39.56,61.24 39.16,60.99 38.08,60.99C36.68,60.99 34.82,61.52 32.94,62.44C31.56,63.12 30.73,63.74 29.56,64.95C27.68,66.90 26.14,69.51 24.44,73.66C23.90,74.97 23.52,75.66 23.20,75.95C22.90,76.21 22.70,76.24 22.32,76.07Z"/></svg></div>
+      <div style="min-width:0"><div class="title" id="screenTitle">Strivo</div></div>
     </div>
-
+    <div class="top-right"><div class="top-mini" id="topMini" aria-hidden="true"></div><button class="top-bell" id="topBell" data-action="bellTap"></button></div>
   </header>
   <div class="shell">
     <nav class="tabs" aria-label="Sections"><div class="tabs-inner" id="tabs"></div></nav>
@@ -1056,10 +1243,10 @@ const QUOTES=['You do not rise to the level of your goals; you fall to the level
 const QUOTE_NOTES=["So this session is your system at work. Let's keep it running.", "Every page from here is another vote. Let's cast a few more.", "The good grades are coming. This session is how they get there.", "Just one percent better today. You can absolutely do that.", "Here's your tiny first step: read just the next paragraph. That's it.", "Your book is right there waiting for you. Let's open it.", "What you want most is waiting at your desk. Go get it.", "You're building the kind of calm that no exam can shake. Keep going.", "Every minute you put in now keeps paying you back. Nice.", "You took your break, now you're heading back. That's exactly how it's done.", "A little more today means a calm night before the exam. Future you says thanks.", "You've got the system. Let it carry you back to the desk.", "Look at you, becoming someone who studies. I love that.", "You already planned this time, so the hard part is done. Just begin.", "Every session you finish multiplies. This one counts too.", "You don't have to be perfect. You just have to show up, and you are.", "It's easy to skip, and you're not skipping. That's a win.", "Give me just ten good minutes and watch the rest follow.", "Trust the process. The grade will follow you.", "Your chain is still strong. Let's add another link.", "You don't have to feel ready. Start, and ready will catch up.", "Phone away, just you and the book. That hour is gold.", "Let's make this time count, so it stays with you.", "Try explaining what you just read out loud. You'll be surprised how much you know.", "Your future self is cheering you on right now.", "You've got fresh energy from the break. Perfect time for the tough stuff.", "Rest was part of the plan, and so is this. Let's go.", "One more small win today. You're stacking them up nicely.", "You can't choose the questions, but you can be ready for them. Let's get ready.", "Quiet work now, loud results later. Keep it up.", "Clear the desk, take a breath, and begin.", "Make this next hour count. I believe in you.", "Every expert was once where you are. Keep going.", "A few practice questions now will make the exam hall feel easy.", "You get to learn something new today. That's a privilege.", "Now is the perfect time. Let's start.", "Grab your pen. Writing it down will help it stick.", "Just do today's part. That's all you need.", "Hard courses don't scare you. Showing up is your superpower.", "Imagine teaching this to a friend. You'll understand it twice as well.", "Had some water? Good. Now let's get back to the plan.", "Twenty-five focused minutes is a real win. Let's grab one.", "Today is one of those ordinary days that builds your degree. Make it count.", "Be proud of yourself for coming back. That effort matters.", "If it feels boring, you're right where the real learning begins.", "You chose focus again. That's the choice that wins.", "Show up for yourself today, just like you would for a friend.", "Your story is just getting started. Keep writing it.", "A quick look over yesterday's notes is a great way back in.", "Mistakes in practice are cheap, so practise freely.", "Phone face down. This hour belongs to your future.", "Little by little, you're getting there. Keep going.", "This session could be the habit that changes your semester.", "Curious about something? Note it down and ask. That's how you grow.", "You made the plan. Now let's follow it.", "Start now, and the motivation will catch up with you.", "You're more than your grades. Keep building the habits anyway.", "One task at a time. Pick one and finish it.", "Your streak is something to be proud of. Let's protect it.", "It's a fresh page. Let's write something great on it."];
 const GRADE_MAP={'A+':98,'A':95,'A-':91,'B+':88,'B':85,'B-':81,'C+':78,'C':75,'C-':71,'D+':68,'D':65,'D-':61,'E':45,'F':45};
 const RING_WINDOW=20; // minutes after a block starts during which the alarm can still ring
-const TITLES={home:'Rexi Rise',plan:'Plan',courses:'Courses & Grades',timetable:'Timetable',alarms:'Alarms',progress:'Progress',guide:'Guide',settings:'Settings'};
+const TITLES={home:'Strivo',plan:'Plan',courses:'Courses & Grades',timetable:'Timetable',alarms:'Alarms',progress:'Progress',guide:'Guide',settings:'Settings'};
 const RHYTHMS={'25/5':[25,5],'50/10':[50,10],'90/15':[90,15],'off':[0,0]};
 const IS_APP=!!(window.AndroidAlarm);
-/* Firebase project (Rexi Rise). Paste values from Firebase console → Project settings → Your apps. */
+/* Firebase project (Strivo). Paste values from Firebase console → Project settings → Your apps. */
 const FB={apiKey:'AIzaSyCSs4_9aoplwu5OFP8oRM0Apg42GE3QPAg',projectId:'rexi-rise',webClientId:'161519872591-adof09u9t5k2siljgmpeapmeuoacq0f4.apps.googleusercontent.com'};
 try{const t=JSON.parse(localStorage.getItem('rexi-auth-test'));if(t&&!IS_APP)Object.assign(FB,t,{test:true});}catch(e){}
 const ALARM_INFO=(()=>{try{return (window.AndroidAlarm&&window.AndroidAlarm.alarmInfo)?(window.AndroidAlarm.alarmInfo()||''):'';}catch(e){return '';}})();
@@ -1108,6 +1295,7 @@ Object.assign(ICON,{
   oneTime:'<path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M9 16l2 2 4-4"/>',
   pencil:'<path d="m16 3 5 5-12 12-6 1 1-6L16 3ZM13 6l5 5"/>'
 });
+Object.assign(ICON,{trendUp:'<path d="M7 17 17 7M9 7h8v8"/>',trendDown:'<path d="M7 7l10 10M17 9v8H9"/>',trash:'<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>'});
 const svg=(name,size=22,sw=1.8)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+sw+'" stroke-linecap="round" stroke-linejoin="round">'+ICON[name]+'</svg>';
 
 /* Professional line icons (Lucide-style, ISC licence) that replace emoji used as icons. */
@@ -1187,7 +1375,7 @@ function defaults(){
     reminderOn:false,sound:true,notified:{},theme:'light',themeChosen:false,
     wakeAlarms:[],questions:[],onboarded:false,
     studyMission:{type:'math',level:'medium',count:1,snoozeMax:2,snoozeMin:5,enabled:false},
-    focus:defaultFocus(),sessions:[],active:null,
+    focus:defaultFocus(),sessions:[],active:null,term:{name:'',start:'',exams:'',examsEnd:'',events:[]},
     selectedDay:todayShort(),activeTab:'home',prevTab:'home'};
 }
 function migrateV3(o){
@@ -1215,6 +1403,8 @@ let S=load();
   S.wakeAlarms=S.wakeAlarms.map(a=>normAlarm(a));
   S.wakeAlarms.forEach(a=>{if(a.repeat==='once'&&a.on&&a.onceAt&&Date.now()>a.onceAt+60000)a.on=false;});
   if(!S.planTab)S.planTab='timetable';
+  if(!S.term||typeof S.term!=='object')S.term={name:'',start:'',exams:'',examsEnd:'',events:[]};
+  if(!Array.isArray(S.term.events))S.term.events=[];
   if(!S.studyMission)S.studyMission={type:'math',level:'medium',count:1,snoozeMax:2,snoozeMin:5,enabled:false};
   S.focus=Object.assign(defaultFocus(),S.focus||{});
   S.courses.forEach(c=>{if(c.exam==null)c.exam='';});
@@ -1270,7 +1460,7 @@ function studiedOn(iso){
 function weekDays(){const t=todayISO();return Array.from({length:7},(_,i)=>addDays(t,i-6));}
 
 /* ---------- render ---------- */
-const TABS=[['home','Home'],['plan','Plan'],['progress','Progress'],['settings','Settings']];
+const TABS=[['home','Today'],['alarms','Alarms'],['plan','Plan'],['progress','Progress']];
 let LAST_VIEW='',LAST_VIEW_KEY='',LAST_HTML='',LAST_TABS='',LAST_HOME='';
 /* Patch el's children to match html, keeping every node that didn't change (no flash, no restarted animations). */
 function morph(el,html){const t=document.createElement('template');t.innerHTML=html;morphKids(el,t.content);}
@@ -1294,21 +1484,24 @@ function renderTabs(){
   const tabs=TABS.map(([k,l])=>'<button class="tab'+(S.activeTab===k?' on'+(changed&&LAST_VIEW?' pop':''):'')+'" data-action="tab" data-tab="'+k+'" aria-label="'+l+'"><span class="pill">'+svg(k)+'</span>'+l+'</button>').join('');
   if(tabs!==LAST_TABS){$('#tabs').innerHTML=tabs;LAST_TABS=tabs;}
   const fn=callName();
+  {const ini=(fn||(AUTH&&AUTH.email)||'').trim().charAt(0).toUpperCase(),av=$('#topAv'),lg=$('.top .logo');
+   if(av){if(ini){if(av.textContent!==ini)av.textContent=ini;av.hidden=false;if(lg)lg.style.display='none';}else{av.hidden=true;if(lg)lg.style.display='';}}
+   const bell=$('#topBell');if(bell){const n=nextAlarm(),bh=svg('bell',18,2)+(n?'<span>'+fmt12(n.t)+'</span>':''),lab=n?'Next: '+(n.label||'Alarm')+' at '+fmt12(n.t)+', '+inLabel(n.inMin):'No alarms set';
+     if(bell.dataset.h!==bh){bell.innerHTML=bh;bell.dataset.h=bh;}bell.setAttribute('aria-label',lab);bell.title=lab;}}
   const ttl=S.activeTab==='home'?(fn?'Hi, '+fn:'Hi there'):(TITLES[S.activeTab]||'Planner');if($('#screenTitle').textContent!==ttl)$('#screenTitle').textContent=ttl;
 }
 /* ---------- first-run coach marks: point at real buttons, one small tip at a time ---------- */
 const COACH=[
-  {sel:'.home-seg',home:'study',t:'Welcome to Rexi Rise',d:'Your Home has three tabs: <b>Study</b>, <b>Alarms</b> and today’s <b>Schedule</b>.'},
-  {sel:'[data-action="startFocus"]',home:'study',t:'Start studying',d:'Tap here to start a focus session. Rexi Rise times it and suggests breaks.'},
-  {sel:'#fab',home:'alarms',t:'Add an alarm',d:'Tap <b>+</b> to set an alarm with a mission. It keeps ringing until you finish it.'},
-  {sel:'nav.tabs',home:'study',t:'Everything else',d:'<b>Plan</b> your timetable, track your <b>Progress</b>, and find <b>Settings</b> down here.'}
+  {sel:'.hh',tab:'home',t:'Welcome to Strivo',d:'<b>Today</b> shows your study time, your goal and what’s next.'},
+  {sel:'[data-action="startFocus"]',tab:'home',t:'Start studying',d:'Start a focus session. Strivo times it and suggests breaks.'},
+  {sel:'nav.tabs [data-tab="alarms"]',tab:'home',t:'Alarms',d:'Set alarms with a mission. They keep ringing until you finish it.'},
+  {sel:'header .brand',tab:'home',t:'Settings',d:'Tap your initial or the logo up here for <b>Settings</b>.'}
 ];
 let TOUR_I=0,tourRaf=0;
 function needTour(){if(S.toured||ALARM_MODE)return false;if(hasLocalData()){S.toured=true;save();return false;}return true;}
 function renderTour(){
   const st=COACH[TOUR_I];
-  if(S.activeTab!=='home'){S.activeTab='home';}
-  if(st.home&&S.homeTab!==st.home){S.homeTab=st.home;render();return;}
+  if(S.activeTab!==(st.tab||'home')){S.activeTab=st.tab||'home';render();return;}
   cancelAnimationFrame(tourRaf);tourRaf=requestAnimationFrame(placeTour);
 }
 /* Keep the highlight glued to its target: the page can still be settling (fonts, images, animations, keyboard,
@@ -1340,7 +1533,7 @@ function placeTour(){
   }
   el.className='coach';
   el.innerHTML='<div class="co-block"></div>'+spot+'<div class="co-tip" role="dialog" aria-label="'+esc(st.t)+'" style="'+tipStyle+'">'+arrow
-    +(visible?'':'<div class="co-art">'+mascot('happy',84)+'</div>')
+    +(visible?'':'<div class="co-art"><div class="ring-logo sm">'+((document.querySelector('.top .logo')||{}).innerHTML||'')+'</div></div>')
     +'<b>'+st.t+'</b><p>'+st.d+'</p><div class="co-row"><span class="co-step">'+(TOUR_I+1)+' of '+COACH.length+'</span>'
     +(last?'':'<button class="link" data-action="tourDone">Skip</button>')
     +'<button class="btn btn-primary btn-sm" data-action="'+(last?'tourDone':'tourNext')+'">'+(last?'Got it':'Next')+'</button></div></div>';
@@ -1350,78 +1543,158 @@ window.addEventListener('resize',()=>{if(document.getElementById('tour'))placeTo
 function render(){
   if(needAuth()){renderAuth();return;}
   closeAuth();
-  if(S.activeTab==='alarms'||S.activeTab==='courses'||S.activeTab==='timetable'){S.planTab=S.activeTab==='courses'?'courses':'timetable';S.activeTab=S.activeTab==='alarms'?'home':'plan';}
+  if(S.activeTab==='courses'||S.activeTab==='timetable'){S.planTab=S.activeTab;S.activeTab='plan';}
   renderTabs();
-  const v={home:vHome,plan:vPlan,progress:vProgress,guide:vGuide,settings:vSettings}[S.activeTab]||vHome;
+  const v={home:vHome,alarms:vAlarms,plan:vPlan,progress:vProgress,settings:vSettings}[S.activeTab]||vHome;
   const viewKey=S.activeTab+'|'+(S.activeTab==='plan'?S.planTab:'');
   const html=v(),main=$('#main'),cur=main.firstElementChild;
   // Same screen as before: only touch what changed, so a timer or coming back to the app never makes the page blink.
   if(viewKey===LAST_VIEW_KEY&&cur&&cur.classList.contains('view')){if(html!==LAST_HTML)morph(cur,html);}
-  else{const dir=LAST_VIEW===S.activeTab&&S.activeTab==='plan'?(S.planTab==='courses'?' from-r':' from-l'):'';main.innerHTML='<div class="view enter'+dir+'">'+html+'</div>';}
+  else{const dir=LAST_VIEW===S.activeTab&&S.activeTab==='plan'?(['timetable','courses','calendar'].indexOf(S.planTab)>['timetable','courses','calendar'].indexOf(LAST_VIEW_KEY.split('|')[1]||'')?' from-r':' from-l'):'';main.innerHTML='<div class="view enter'+dir+'">'+html+'</div>';runCount(main);}
   // Home's Study / Alarms / Schedule: slide the new pane in from the side it came from.
   const hk=S.activeTab==='home'?(S.homeTab||'study'):'';
   if(hk&&LAST_HOME&&hk!==LAST_HOME&&viewKey===LAST_VIEW_KEY){const pane=$('#main .home-pane'),order=['study','alarms','blocks'];
     if(pane){pane.classList.remove('from-l','from-r');void pane.offsetWidth;pane.classList.add(order.indexOf(hk)>order.indexOf(LAST_HOME)?'from-r':'from-l');}}
   LAST_HOME=hk;
   LAST_HTML=html;LAST_VIEW=S.activeTab;LAST_VIEW_KEY=viewKey;
-  const fab=$('#fab');if(fab)fab.style.display=S.activeTab==='home'&&S.homeTab==='alarms'?'':'none';
+  const fab=$('#fab');if(fab){const al=S.activeTab==='alarms';fab.style.display=al?'':'none';document.body.classList.toggle('has-fab',al);if(fab.dataset.action!=='newAlarm'){fab.dataset.action='newAlarm';fab.setAttribute('aria-label','New alarm');fab.innerHTML=svg('plus',26,2.4);}}
+  document.body.classList.toggle('on-home',S.activeTab==='home');updMini();
   if(SHEET&&SHEET.live)renderSheet();
   if(needTour())renderTour();else closeTour();
 }
 
-function vHome(){const s=vHomeInner(),i=s.indexOf('<!--pane-->');return i<0?s:s.slice(0,i)+'<div class="home-pane">'+s.slice(i+11)+'</div>';}
-function vHomeInner(){
-  const now=new Date(),first=callName(),st=streakInfo(),plan=todayPlan();
-  const nowMin=now.getHours()*60+now.getMinutes();
-  let h='<div class="hero focus-quote"><div class="label">Today’s focus</div><p>“'+esc(QUOTES[dayOfYear()%QUOTES.length])+'”</p></div>';
-  const hr=now.getHours();
-  h+='<div class="greet-row"><h1>'+(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+'</h1><span class="date">'+esc(now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</span></div>';
-  const ht=['study','alarms','blocks'].includes(S.homeTab)?S.homeTab:'study';
-  h+='<div class="theme-seg wide plan-seg home-seg">'+[['study','Study'],['alarms','Alarms'],['blocks','Schedule']].map(([k,l])=>'<button class="'+(ht===k?'on':'')+'" data-action="homeTab" data-t="'+k+'">'+l+'</button>').join('')+'</div><!--pane-->';
-  if(ht==='alarms')return h+homeAlarms();
-  if(ht==='blocks'){
-    h+='<div><div class="h-sec"><h2>Today · '+DAY_FULL[todayShort()]+'</h2><button class="link" data-action="tab" data-tab="plan">Edit →</button></div><div class="card plan">';
-    if(plan.length)h+=plan.map(p=>{const done=p.time&&!wraps(p.slot,p.time)&&toMin(p.time)+60<nowMin;return '<div class="plan-row'+(done?' done':'')+'"><span class="slot-badge s-'+p.slot+'">'+p.slot+'</span><span class="t">'+esc(p.text||'Study block')+'</span>'+(p.time?'<span class="tm">'+fmt12(p.time)+'</span>':'')+'</div>';}).join('');
-    else return h.slice(0,h.lastIndexOf('<div class="card plan">'))+'<div class="nice-empty">'+mascot('happy',90)+'<b>Nothing planned for today</b><span>Add study blocks to your timetable and they’ll show up here.</span><button class="btn btn-primary" data-action="tab" data-tab="plan">'+svg('plus',16,2.4)+'Plan my week</button></div></div>';
-    return h+'</div></div>';
-  }
-  // Focus card
-  const today=studiedOn(todayISO()),goal=S.focus.goalMin;
+/* This week (last 7 days) against the 7 days before it, for the hero chip. */
+function trendChip(){
+  const t=todayISO();let w=0,p=0;for(let i=0;i<7;i++){w+=studiedOn(addDays(t,-i));p+=studiedOn(addDays(t,-i-7));}
+  if(w<1)return '';
+  if(p<1)return '<div class="hh-chip up">'+svg('trendUp',14,2.2)+hm(w)+' this week</div>';
+  const d=Math.round((w-p)/p*100);
+  return '<div class="hh-chip '+(d>=0?'up':'down')+'">'+svg(d>=0?'trendUp':'trendDown',14,2.2)+Math.abs(d)+'% vs last week</div>';
+}
+function updMini(){
+  const m=$('#topMini');if(!m)return;
+  if(S.activeTab!=='home'){m.innerHTML='';miniScroll();return;}
+  const t=studiedOn(todayISO()),html='<b>'+hm(t)+'</b><small>'+Math.min(100,Math.round(t/S.focus.goalMin*100))+'% of goal</small>';
+  if(m.dataset.h!==html){m.innerHTML=html;m.dataset.h=html;}miniScroll();
+}
+function miniScroll(){document.body.classList.toggle('scrolled',(window.scrollY||0)>8);const b=document.querySelector('.hh-big');document.body.classList.toggle('hh-mini',!!b&&S.activeTab==='home'&&b.getBoundingClientRect().bottom<70);}
+window.addEventListener('scroll',miniScroll,{passive:true});
+/* Numbers count up from zero when a screen opens (after the launch screen, if it is showing). */
+function fmtCount(v,f){if(f==='big'){const h=Math.floor(v/60),m=v%60;return h?h+'<small>h</small> '+m+'<small>m</small>':m+'<small>m</small>';}return f==='hm'?hm(v):String(v);}
+function runCount(root){
+  try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
+  const els=[...root.querySelectorAll('[data-cnt]')].filter(e=>+e.dataset.cnt>0);if(!els.length)return;
+  const sp=document.getElementById('splash'),t0=performance.now()+(sp&&!sp.classList.contains('out')?1150:0),D=900;
+  els.forEach(e=>{e.innerHTML=fmtCount(0,e.dataset.fmt);});
+  const step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/D)),ez=1-Math.pow(1-k,3);
+    els.forEach(e=>{if(e.isConnected)e.innerHTML=fmtCount(Math.round(+e.dataset.cnt*ez),e.dataset.fmt);});
+    if(k<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+}
+function vHome(){
+  const now=new Date(),st=streakInfo(),plan=todayPlan(),nowMin=now.getHours()*60+now.getMinutes();
+  const today=studiedOn(todayISO()),goal=S.focus.goalMin,pct=Math.min(100,Math.round(today/goal*100));
+  const hr=now.getHours(),greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+  const tm=Math.round(today),bh=Math.floor(tm/60),bm=tm%60;
+  const big=bh?bh+'<small>h</small> '+bm+'<small>m</small>':bm+'<small>m</small>';
+  let h='<div class="hh"><div class="hh-k">'+greet+' · studied today</div><div class="hh-big" data-cnt="'+tm+'" data-fmt="big">'+big+'</div><div class="hh-chips">'+termChip()+trendChip()+'<div class="hh-chip">'+svg('flame',14,2)+st.count+'-day streak · '+esc(st.level)+'</div></div>'
+    +'<div class="hh-card"><div class="hh-row"><span>Daily goal</span><b>'+pct+'%</b></div><div class="hh-bar"><i style="width:'+pct+'%"></i></div><div class="hh-row sm"><span>'+hm(today)+' of '+hm(goal)+'</span><span>'+esc(now.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}))+'</span></div></div></div>';
+  h+='<div class="home-sheet">';
+  // One main action: start studying, or get back to the session that is running.
   if(S.active){
     const a=S.active,ms=activeSessionMs(),left=a.goalMin*60000-ms;
     h+='<button class="card study-card live" data-action="openFocus"><div class="sc-ic">'+svg(a.state==='break'?'coffee':a.state==='paused'?'pause':'bookOpen',24)+'</div><div class="sc-tx"><div class="label">'+(a.state==='paused'?'Paused':a.state==='break'?'On a break':'Studying now')+'</div><b>'+esc(a.course)+'</b><span id="homeFocusTime">'+(left>0?clock(left)+' left':'Goal reached · +'+clock(-left))+'</span></div><span class="chev">›</span></button>';
-  } else {
-    const pct=Math.min(100,Math.round(today/goal*100));
-    h+='<div class="card study-card"><div class="sc-row"><div class="sc-tx"><div class="label">Study today</div><b>'+hm(today)+'<small> of '+hm(goal)+'</small></b></div><button class="btn btn-primary" data-action="startFocus">'+svg('play',16)+'Start studying</button></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
-  }
-  // Streak
-  h+='<div class="card streak-line"><span class="fl">'+svg('flame',20)+'</span><div class="sl-tx"><b>'+st.count+'-day streak</b><span>'+st.level+' · '+st.nextLabel+'</span></div>'+(st.checked?'<span class="done-pill">'+svg('check',15,2.4)+'Done today</span>':'<span class="sl-auto">Reach a study goal<br>to mark today</span>')+'</div>';
+  } else h+='<button class="hq-b pri hq-full" data-action="startFocus">'+svg('play',16)+'Start studying</button>';
+  h+=termCard();
+  // Next alarm
+  const na=nextAlarm();
+  h+='<button class="card next-row" data-action="tab" data-tab="alarms"><span class="nr-ic">'+svg('alarmClock',21,1.9)+'</span><span class="nr-tx"><span class="label">'+(na?(na.study?'Next reminder':'Next alarm'):'Alarms')+'</span><b>'+(na?fmt12(na.t)+' <small>'+esc(inLabel(na.inMin))+'</small>':'No alarm set')+'</b><span>'+(na?esc(na.label):'Tap to set your wake-up alarm')+'</span></span><span class="chev">›</span></button>';
+  // Today's schedule
+  h+='<div><div class="h-sec"><h2>Today’s schedule</h2><button class="link" style="flex-shrink:0" data-action="openTimetable">Edit</button></div>';
+  if(plan.length)h+='<div class="card plan">'+plan.map(p=>{const done=p.time&&!wraps(p.slot,p.time)&&toMin(p.time)+60<nowMin;return '<div class="plan-row'+(done?' done':'')+'"><span class="slot-badge s-'+p.slot+'">'+p.slot+'</span><span class="t">'+esc(p.text||'Study block')+'</span>'+(p.time?'<span class="tm">'+fmt12(p.time)+'</span>':'')+'</div>';}).join('')+'</div>';
+  else h+='<button class="card sched-empty" data-action="openTimetable"><span class="nr-ic">'+svg('cal',19,1.9)+'</span><span class="nr-tx"><b>Nothing planned for today</b><span>Add study blocks to your timetable</span></span><span class="chev">›</span></button>';
+  h+='</div>';
+  h+='<div class="card quote-card"><div class="label">Today’s focus</div><p>“'+esc(QUOTES[dayOfYear()%QUOTES.length])+'”</p></div>';
+  return h+'</div>';
+}
+function vAlarms(){return homeAlarms();}
+
+/* ---------- school calendar: countdown to exams ---------- */
+function dayDiff(a,b){const[y1,m1,d1]=a.split('-').map(Number),[y2,m2,d2]=b.split('-').map(Number);return Math.round((new Date(y2,m2-1,d2)-new Date(y1,m1-1,d1))/864e5);}
+function fmtDate(iso,long){const[y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,long?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'short'});}
+function inDays(n){return n===0?'today':n===1?'tomorrow':'in '+(n>=14?Math.floor(n/7)+' weeks'+(n%7?' '+n%7+' d':''):n+' days');}
+function termInfo(){
+  const T=S.term||{},t=todayISO();if(!T.exams)return null;
+  const toEx=dayDiff(t,T.exams),end=T.examsEnd&&T.examsEnd>=T.exams?T.examsEnd:T.exams,r={T,toEx,end};
+  if(T.start&&T.start<T.exams){r.total=dayDiff(T.start,T.exams);const g=dayDiff(T.start,t);r.pct=Math.max(0,Math.min(100,Math.round(g/r.total*100)));r.weeks=Math.ceil(r.total/7);r.weekNo=g<0?0:Math.min(r.weeks,Math.floor(g/7)+1);r.examWeeks=Math.max(1,Math.ceil((dayDiff(T.exams,end)+1)/7));}
+  r.phase=T.start&&dayDiff(t,T.start)>0?'before':toEx>0?'term':dayDiff(t,end)>=0?'exams':'after';
+  r.next=(T.events||[]).filter(e=>e.date&&(e.name||'').trim()&&e.date>=t).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)[0]||null;
+  return r;
+}
+function fmtDateY(iso){const[y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
+function dateBtn(t,f,i,val){return '<button class="date-btn'+(val?'':' empty')+'" data-action="dpOpen" data-t="'+t+'"'+(f?' data-f="'+f+'"':'')+(i!=null?' data-i="'+i+'"':'')+'>'+svg('cal',16,2)+'<span>'+(val?esc(fmtDateY(val)):'Pick a date')+'</span></button>';}
+const DP_LABEL={start:'Resumption',exams:'Exams start',examsEnd:'Exams end'};
+function dpGet(tg){return tg.t==='term'?(S.term[tg.f]||''):((S.term.events[tg.i]||{}).date||'');}
+function dpSet(tg,v){if(tg.t==='term')S.term[tg.f]=v;else if(S.term.events[tg.i])S.term.events[tg.i].date=v;save();}
+function datePickSheet(){
+  const sh=SHEET,[y,m]=sh.ym.split('-').map(Number),first=new Date(y,m-1,1),lead=(first.getDay()+6)%7,days=new Date(y,m,0).getDate(),t=todayISO(),T=S.term;
+  const exEnd=T.examsEnd&&T.exams&&T.examsEnd>=T.exams?T.examsEnd:T.exams;
+  const marks=new Set((T.events||[]).map(e=>e.date).filter(Boolean));
+  let cells='';for(let i=0;i<lead;i++)cells+='<span></span>';
+  for(let d=1;d<=days;d++){const iso=y+'-'+pad2(m)+'-'+pad2(d);
+    const term=T.start&&T.exams&&iso>=T.start&&iso<T.exams,ex=T.exams&&iso>=T.exams&&iso<=exEnd;
+    cells+='<button class="dp-d'+(term?' term':'')+(ex?' exam':'')+(marks.has(iso)?' mark':'')+(iso===t?' today':'')+(iso===sh.sel?' sel':'')+'" data-action="dpPick" data-d="'+iso+'" aria-label="'+esc(fmtDate(iso,true))+'"'+(iso===sh.sel?' aria-pressed="true"':'')+'>'+d+'</button>';}
+  let c='<div class="dp-head"><button class="dp-nav" data-action="dpNav" data-n="-1" aria-label="Previous month">'+svg('chevDown',20,2.2)+'</button><b>'+esc(first.toLocaleDateString(undefined,{month:'long',year:'numeric'}))+'</b><button class="dp-nav nx" data-action="dpNav" data-n="1" aria-label="Next month">'+svg('chevDown',20,2.2)+'</button></div>';
+  c+='<div class="dp-wk">'+['M','T','W','T','F','S','S'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="dp-grid">'+cells+'</div>';
+  c+='<div class="dp-legend"><span><i class="lg-term"></i>Semester</span><span><i class="lg-exam"></i>Exams</span><span><i class="lg-mark"></i>Key date</span><span><i class="lg-today"></i>Today</span></div>';
+  c+='<p class="dp-sel">'+(sh.sel?'Selected: <b>'+esc(fmtDateY(sh.sel))+'</b>':'Tap a day to choose it.')+'</p>';
+  return {title:sh.label,content:c,foot:'<div class="dp-foot"><button class="btn btn-ghost" data-action="dpToday">Go to today</button>'+(sh.sel?'<button class="btn btn-ghost" data-action="dpClear">Clear date</button>':'')+'</div>'};
+}
+function bigLeft(n){return n>=14?Math.floor(n/7)+'<small>wks</small>'+(n%7?' '+n%7+'<small>d</small>':''):n+'<small>'+(n===1?'day':'days')+'</small>';}
+function termChip(){const r=termInfo();if(!r||r.phase!=='term')return '';return '<div class="hh-chip">'+svg('cal',14,2)+(r.toEx>=14?Math.floor(r.toEx/7)+' wks':r.toEx+(r.toEx===1?' day':' days'))+' to exams</div>';}
+function termCard(){
+  const r=termInfo(),t=todayISO();
+  if(!r)return '<button class="card term-empty" data-action="openCal"><span class="te-ic">'+svg('cal',22,1.9)+'</span><span class="te-tx"><b>Add your school calendar</b><span>Count down the weeks to your exams.</span></span><span class="chev">›</span></button>';
+  const T=r.T;let big,lbl,sub='';
+  if(r.phase==='before'){const n=dayDiff(t,T.start);big=bigLeft(n);lbl='until resumption';sub='Resumption '+fmtDate(T.start,true);}
+  else if(r.phase==='term'){big=bigLeft(r.toEx);lbl='until exams start';sub='Exams start '+fmtDate(T.exams,true);}
+  else if(r.phase==='exams'){const n=dayDiff(t,r.end);big='Exams';lbl=n?n+(n===1?' day':' days')+' to your last paper':'Last paper today';sub='Ends '+fmtDate(r.end,true);}
+  else{big='Done';lbl='Semester complete';sub='Set your next calendar in Plan';}
+  let h='<button class="card term-card" data-action="openCal"><div class="tc-top"><span class="label">'+esc(T.name||'Semester')+'</span><span class="chev">›</span></div><div class="tc-big">'+big+'</div><div class="tc-lbl">'+lbl+'</div>';
+  if(r.weeks&&r.phase!=='after'){
+    const n=Math.min(r.weeks,30);
+    h+='<div class="tc-weeks" aria-hidden="true">'+Array.from({length:n},(_,i)=>'<i class="'+(i<r.weekNo-1?'past':i===r.weekNo-1?'now':'')+'"></i>').join('')+Array.from({length:Math.min(r.examWeeks,4)},()=>'<i class="ex"></i>').join('')+'</div>';
+    h+='<div class="tc-row"><span>'+(r.phase==='before'?'Starts soon':r.phase==='exams'?'Exam period':'Week '+r.weekNo+' of '+r.weeks)+'</span><span>'+(r.phase==='term'?r.pct+'% of the semester gone':esc(sub))+'</span></div>';
+  } else h+='<div class="tc-row"><span>'+esc(sub)+'</span></div>';
+  if(r.next)h+='<div class="tc-next">'+svg('target',16,2)+'<span><b>'+esc(r.next.name)+'</b> · '+inDays(dayDiff(t,r.next.date))+'</span></div>';
+  return h+'</button>';
+}
+function vCalendar(){
+  const T=S.term,r=termInfo();
+  let h=termCard();
+  h+='<div><div class="h-sec"><h2>School calendar</h2></div><p class="sub">Copy the dates from your school’s academic calendar.</p><div class="card">'
+    +'<label class="set-row" style="border-top:none"><span class="k">Semester</span><input class="field-plain" data-bind="term" data-f="name" value="'+esc(T.name)+'" placeholder="First semester 2026/27"></label>'
+    +[['start','Resumption',''],['exams','Exams start',''],['examsEnd','Exams end','Optional']].map(([f,l,o])=>'<div class="set-row"><span class="k">'+l+(o?'<small>'+o+'</small>':'')+'</span>'+dateBtn('term',f,null,T[f])+'</div>').join('')+'</div>';
+  if(T.start&&T.exams&&T.exams<=T.start)h+='<p class="help warn-t">Exams should start after resumption — check the dates.</p>';
+  else if(!T.exams)h+='<p class="help">Add the date exams start to see your countdown.</p>';
+  h+='</div><div><div class="h-sec"><h2>Key dates</h2></div><p class="sub">Tests, holidays, project deadlines: anything you want to count down to.</p>';
+  if(T.events.length)h+='<div class="stack">'+T.events.map((e,i)=>{const d=e.date?dayDiff(todayISO(),e.date):null;return '<div class="card ev-row"><div class="ev-main"><input class="field-plain ev-name" data-bind="ev" data-i="'+i+'" data-f="name" value="'+esc(e.name)+'" placeholder="e.g. Mid-semester test"><span class="ev-when">'+(d==null?'Pick a date':d<0?'Passed':inDays(d))+'</span></div>'+dateBtn('ev',null,i,e.date)+'<button class="x" data-action="rmEv" data-i="'+i+'" aria-label="Remove date">×</button></div>';}).join('')+'</div>';
+  h+='<button class="btn-dashed" style="margin-top:10px" data-action="addEv">+ Add a date</button></div>';
   return h;
 }
 
 function vPlan(){
-  const t=S.planTab==='courses'?'courses':'timetable';
-  return '<div class="theme-seg wide plan-seg">'+[['timetable','Timetable'],['courses','Courses']].map(([k,l])=>'<button class="'+(t===k?'on':'')+'" data-action="planTab" data-t="'+k+'">'+l+'</button>').join('')+'</div>'+(t==='courses'?vCourses():vTimetable());
+  const t=['courses','calendar'].includes(S.planTab)?S.planTab:'timetable';
+  return '<div class="theme-seg wide plan-seg">'+[['timetable','Timetable'],['courses','Courses'],['calendar','Calendar']].map(([k,l])=>'<button class="'+(t===k?'on':'')+'" data-action="planTab" data-t="'+k+'">'+l+'</button>').join('')+'</div>'+(t==='courses'?vCourses():t==='calendar'?vCalendar():vTimetable());
 }
 function vCourses(){
-  const gi=gradeInfo();
-  let h='<div><p class="sub" style="margin-top:0">Tag each course by difficulty, set your goal, and add your result when it’s out.</p>';
+  let h='<div><p class="sub" style="margin-top:0">Add your courses and tag each one by difficulty. They show up when you plan your week and start studying.</p>';
   h+='<div class="legend"><span><i style="background:var(--hard)"></i>Hard</span><span><i style="background:var(--semi)"></i>Semi-hard</span><span><i style="background:var(--easy)"></i>Easy</span></div>';
-  h+='<div class="stack">'+S.courses.map((c,i)=>{
-    const a=courseAch(c);
-    return '<div class="card course'+(c.diff?' d-'+c.diff:'')+'" data-i="'+i+'">'+
-      '<div class="course-top"><input class="field-plain" data-bind="course" data-i="'+i+'" data-f="title" value="'+esc(c.title)+'" placeholder="Course title">'+achChip(a)+'<button class="x" data-action="rmCourse" data-i="'+i+'" aria-label="Remove course">×</button></div>'+
-      '<div class="grid3"><div><div class="mini-label">Code</div><input class="field" data-bind="course" data-i="'+i+'" data-f="code" value="'+esc(c.code)+'" placeholder="CS 201"></div>'+
-      '<div><div class="mini-label">Goal</div><input class="field" data-bind="course" data-i="'+i+'" data-f="goal" value="'+esc(c.goal)+'" placeholder="A"></div>'+
-      '<div><div class="mini-label">Result</div><input class="field" data-bind="course" data-i="'+i+'" data-f="grade" value="'+esc(c.grade)+'" placeholder="—"></div></div>'+
-      '<div class="course-foot"><div class="seg">'+['hard','semi','easy'].map(d=>'<button data-action="diff" data-i="'+i+'" data-d="'+d+'" class="'+(c.diff===d?'on-'+d:'')+'">'+(d==='hard'?'Hard':d==='semi'?'Semi-hard':'Easy')+'</button>').join('')+'</div></div>'+
-    '</div>';}).join('')+'</div>';
+  h+='<div class="stack">'+S.courses.map((c,i)=>'<div class="card course'+(c.diff?' d-'+c.diff:'')+'" data-i="'+i+'">'+
+      '<div class="course-top"><input class="field-plain" data-bind="course" data-i="'+i+'" data-f="title" value="'+esc(c.title)+'" placeholder="Course title"><button class="x" data-action="rmCourse" data-i="'+i+'" aria-label="Remove course">×</button></div>'+
+      '<div class="course-foot"><input class="field course-code" data-bind="course" data-i="'+i+'" data-f="code" value="'+esc(c.code)+'" placeholder="Code, e.g. CS 201" aria-label="Course code"><div class="seg">'+['hard','semi','easy'].map(d=>'<button data-action="diff" data-i="'+i+'" data-d="'+d+'" class="'+(c.diff===d?'on-'+d:'')+'">'+(d==='hard'?'Hard':d==='semi'?'Semi-hard':'Easy')+'</button>').join('')+'</div></div>'+
+    '</div>').join('')+'</div>';
   h+='<button class="btn-dashed" style="margin-top:10px" data-action="addCourse">+ Add course</button></div>';
-  h+='<div><div class="h-sec"><h2>Overall achievement</h2></div>';
-  if(gi.show)h+='<div class="card overall"><div class="pie" style="background:conic-gradient('+gi.color+' '+(gi.pct*3.6)+'deg, rgba(255,255,255,.1) 0deg)"><div>'+gi.pct+'%</div></div><div><div class="label">Across '+gi.total+' course'+(gi.total===1?'':'s')+'</div><div class="o-t">'+gi.label+'</div><div class="o-s">Your results compared with the goals you set.</div></div></div>';
-  else if(gi.total===0)h+='<div class="note">Add a goal grade (like A or 70) to your courses to track your overall achievement.</div>';
-  else h+='<div class="note">Enter results for '+gi.missing+' more course'+(gi.missing===1?'':'s')+' to see your overall achievement.</div>';
-  h+='</div>';
   return h;
 }
 function achChip(a){if(a==null)return '';const cls=a>=100?'good':a>=85?'mid':'low';return '<span class="ach '+cls+'">'+a+'% of goal</span>';}
@@ -1466,7 +1739,8 @@ function allSubjectsSheet(){
 const GOAL_TICK='<svg class="goal-tick" role="img" aria-label="Goal reached" viewBox="0 0 24 24" width="18" height="18"><title>Goal reached</title><circle cx="12" cy="12" r="10" fill="#2E9E5B"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function recentSessionRows(){return S.sessions.slice().sort((a,b)=>(b.end||b.start||0)-(a.end||a.start||0)).slice(0,6);}
 function sessionRowsHTML(rows){
-  return rows.map(s=>'<div class="plan-row"><span class="t"><b>'+esc(s.course)+'</b><span class="muted" style="display:block;font-size:12.5px">'+new Date(s.start).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+' · '+s.block+'</span></span><span class="tm">'+hm(s.studyMin)+(s.goalHit?GOAL_TICK:'')+'</span></div>').join('');
+  return rows.map(s=>'<div class="sw" data-noswipe><div class="sw-acts"><button class="sw-b del" data-action="swDelSession" data-id="'+esc(String(s.id||s.start))+'" aria-label="Delete session">'+svg('trash',18,2)+'<span>Delete</span></button></div>'
+    +'<div class="plan-row ses-row sw-row"><span class="ses-ic">'+svg('bookOpen',18,1.9)+'</span><span class="t"><b>'+esc(s.course)+'</b><span class="muted" style="display:block;font-size:12.5px">'+new Date(s.start).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+' · '+s.block+'</span></span><span class="tm">'+hm(s.studyMin)+(s.goalHit?GOAL_TICK:'')+'</span></div></div>').join('');
 }
 function allSessionsSheet(){
   const rows=recentSessionRows();
@@ -1478,7 +1752,7 @@ function vProgress(){
   const mins=days.map(d=>studiedOn(d)),week=mins.reduce((a,b)=>a+b,0),goal=S.focus.goalMin;
   const max=Math.max(goal,...mins,1);
   const best=Math.max(...mins);const bestIdx=mins.indexOf(best);
-  let h='<div class="kpis"><div class="kpi"><b>'+hm(studiedOn(t))+'</b><span>Today</span></div><div class="kpi"><b>'+hm(week)+'</b><span>This week</span></div><div class="kpi"><b>'+st.count+'</b><span>Day streak</span></div></div>';
+  let h='<div class="kpis"><div class="kpi"><b data-cnt="'+Math.round(studiedOn(t))+'" data-fmt="hm">'+hm(studiedOn(t))+'</b><span>Today</span></div><div class="kpi"><b data-cnt="'+Math.round(week)+'" data-fmt="hm">'+hm(week)+'</b><span>This week</span></div><div class="kpi"><b data-cnt="'+st.count+'" data-fmt="n">'+st.count+'</b><span>Day streak</span></div></div>';
   h+='<div><div class="h-sec"><h2>Last 7 days</h2><span class="muted" style="font-size:12.5px">Goal '+hm(goal)+'/day</span></div><div class="card pad"><div class="chart">';
   h+='<div class="goal-line" style="bottom:calc('+(goal/max*100)+'% * .78 + 24px)"></div>';
   h+=days.map((d,i)=>{const m=mins[i],pct=m/max*100;const dn=new Date(d+'T00:00').toLocaleDateString(undefined,{weekday:'short'});return '<div class="col'+(d===t?' today':'')+'"><span class="v">'+(m>=1?hm(m):'')+'</span><div class="b"><i class="'+(m>=goal?'hit':'')+'" style="height:'+pct+'%"></i></div><span class="d">'+dn.slice(0,2)+'</span></div>';}).join('');
@@ -1497,7 +1771,7 @@ function vProgress(){
 }
 
 function vGuide(){
-  let h='<div><div class="h-sec"><h2>Focus Mode</h2></div><div class="card list"><div><span class="num">1</span><p>Tap <b>Start studying</b>, pick a subject and how long.</p></div><div><span class="num">2</span><p>Your break time comes out of the session: 3 h on 50 / 10 gives 30 min of breaks to take in 5, 10 or 15-min pieces (change the rhythm in <b>Settings → Focus Mode</b>). Coming back early saves the rest. When a break ends you’re brought back to the study page.</p></div><div><span class="num">3</span><p>Reach a session goal and today is added to your streak automatically. Missing a day never resets it, and 7, 14, 30 and 60 days unlock a recap of your studying.</p></div><div><span class="num">4</span><p><b>Strict lock</b> (in the app): during study time only Rexi Rise, calls and up to 5 apps you allow will open, and other notifications are silenced. To stop early, type the exit sentence and give a real reason.</p></div></div></div>';
+  let h='<div><div class="h-sec"><h2>Focus Mode</h2></div><div class="card list"><div><span class="num">1</span><p>Tap <b>Start studying</b>, pick a subject and how long.</p></div><div><span class="num">2</span><p>Your break time comes out of the session: 3 h on 50 / 10 gives 30 min of breaks to take in 5, 10 or 15-min pieces (change the rhythm in <b>Settings → Focus Mode</b>). Coming back early saves the rest. When a break ends you’re brought back to the study page.</p></div><div><span class="num">3</span><p>Reach a session goal and today is added to your streak automatically. Missing a day never resets it, and 7, 14, 30 and 60 days unlock a recap of your studying.</p></div><div><span class="num">4</span><p><b>Strict lock</b> (in the app): during study time only Strivo, calls and up to 5 apps you allow will open, and other notifications are silenced. To stop early, type the exit sentence and give a real reason.</p></div></div></div>';
   h+='<div><div class="h-sec"><h2>Levels &amp; rewards</h2></div><div class="card list">'+LEVELS.map(L=>'<div><span class="num">'+L.at+'</span><div><b>'+L.name+'</b><p class="muted">'+L.d+' · Reward: '+L.reward.toLowerCase()+'</p></div></div>').join('')+'</div></div>';
   h+='<div><div class="h-sec"><h2>Missions</h2></div><div class="card list">'+MISSION_ORDER.map(k=>'<div><span class="num" style="font-size:18px;width:26px">'+MISSIONS[k].icon+'</span><div><b>'+MISSIONS[k].name+'</b><p class="muted">'+MISSIONS[k].desc+'</p></div></div>').join('')+'</div></div>';
   h+='<div><div class="h-sec"><h2>Making sure alarms ring</h2></div><div class="card list">'+(IS_APP?
@@ -1513,7 +1787,7 @@ let AUTH=(()=>{try{return JSON.parse(localStorage.getItem(AUTH_KEY))||null;}catc
 let AV={screen:'start',busy:false,err:'',msg:'',name:'',email:'',show:false};
 let syncT=null,syncing=false,CLOUD_DOC=null;
 function authOn(){return !!FB.apiKey&&!ALARM_MODE&&(IS_APP||!!FB.test);}
-function needAuth(){return authOn()&&!AUTH;}
+function needAuth(){return (authOn()&&!AUTH)||!!AV.preview;}
 function saveAuth(){try{if(AUTH)localStorage.setItem(AUTH_KEY,JSON.stringify(AUTH));else localStorage.removeItem(AUTH_KEY);}catch(e){}}
 
 /* HTTP: the app goes through native code (no CORS issues from file://); browsers use fetch. */
@@ -1585,6 +1859,7 @@ function applyCloud(data){
 }
 async function afterLogin(isNew){
   AV.busy=false;AV.err='';clearTimeout(syncT);
+  if(document.getElementById('auth')){AV.done=true;renderAuth();await new Promise(r=>setTimeout(r,650));AV.done=false;}
   if(!isNew){
     let doc=null;
     try{doc=await cloudGet();}catch(e){AUTH.pending=true;AUTH.offline=true;saveAuth();render();toast('Couldn’t reach your account. We’ll try again when you’re online.');return;}
@@ -1603,6 +1878,10 @@ async function afterLogin(isNew){
 function grab(){const g=id=>{const el=document.getElementById(id);return el?el.value:null;};const n=g('aName'),m=g('aEmail');if(n!=null)AV.name=n;if(m!=null)AV.email=m;}
 async function authSubmit(){
   if(AV.busy)return;grab();
+  if(AV.preview){AV.err='';AV.msg='';AV.busy=true;renderAuth();
+    setTimeout(()=>{if(!AV.preview)return;AV.busy=false;AV.done=true;renderAuth();
+      setTimeout(()=>{if(!AV.preview)return;AV.done=false;AV.msg='Preview only: in the Android app you would be '+(AV.screen==='forgot'?'sent a reset link':'signed in')+' now.';renderAuth();},900);},1300);
+    return;}
   const email=AV.email.trim(),pass=(document.getElementById('aPass')||{}).value||'',name=AV.name.trim();
   AV.err='';AV.msg='';
   if(AV.screen==='signup'&&!name){AV.err='Enter your first name.';return renderAuth();}
@@ -1630,6 +1909,7 @@ async function authSubmit(){
 }
 function authGoogle(){
   if(AV.busy)return;grab();
+  if(AV.preview){AV.err='This is a design preview. Google sign-in works in the Android app.';return renderAuth();}
   if(!(IS_APP&&window.AndroidAlarm.googleSignIn)){AV.err='Google sign-in works in the Android app.';return renderAuth();}
   if(!FB.webClientId){AV.err='Google sign-in isn’t set up yet.';return renderAuth();}
   AV.busy=true;AV.err='';renderAuth();
@@ -1652,7 +1932,7 @@ window.__onGoogleError=function(code){
 
 async function logout(){
   if(!AUTH)return;
-  if(!await ask('Log out of Rexi Rise?','Your plan is backed up and comes back when you log in again. It will be removed from this phone.','Log out'))return;
+  if(!await ask('Log out of Strivo?','Your plan is backed up and comes back when you log in again. It will be removed from this phone.','Log out'))return;
   const ok=await pushNow();
   if(AUTH&&AUTH.pending){if(!await ask('Your plan isn’t saved yet','This phone’s plan isn’t saved to your account yet. If you log out, it will be removed from this phone.','Log out anyway',true))return;}
   else if(!ok&&!await ask('Couldn’t save your latest changes','No internet? If you log out now, changes since your last save will be lost.','Log out anyway',true))return;
@@ -1685,37 +1965,34 @@ const G_ICON='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"
 function renderAuth(){
   document.body.classList.add('auth-open');
   let el=document.getElementById('auth');
-  if(!el){el=document.createElement('div');el.id='auth';el.className='auth';document.body.appendChild(el);}
+  if(!el){el=document.createElement('div');el.id='auth';document.body.appendChild(el);}
+  const sc=AV.screen,busy=AV.busy;el.className='auth'+(sc==='start'?' auth-s0':'');
   const logo=(document.querySelector('.top .logo')||{}).innerHTML||'';
-  const sc=AV.screen,busy=AV.busy;
+  const ic=n=>'<span class="auth-ic">'+svg(n,18,1.9)+'</span>';
   const gBtn='<button class="btn btn-block auth-g" data-action="authGoogle"'+(busy?' disabled':'')+'>'+G_ICON+'<span>Continue with Google</span></button>';
   const err=AV.err?'<div class="auth-err" role="alert">'+esc(AV.err)+'</div>':'';
-  const back='<button class="auth-back" data-action="authGo" data-s="start" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>';
-  const email='<label class="auth-lbl" for="aEmail">Email</label><input class="field auth-in" id="aEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="'+esc(AV.email)+'" placeholder="you@example.com">';
-  const pass=(auto)=>'<label class="auth-lbl" for="aPass">Password</label><div class="auth-pw"><input class="field auth-in" id="aPass" type="'+(AV.show?'text':'password')+'" autocomplete="'+auto+'" placeholder="'+(sc==='signup'?'At least 6 characters':'Your password')+'"><button class="auth-eye" data-action="authEye" type="button">'+(AV.show?'Hide':'Show')+'</button></div>';
-  const or='<div class="auth-or"><span>or</span></div>';
+  const close=AV.preview?'<button class="auth-x" data-action="authClose" aria-label="Close preview">'+svg('x',18,2.2)+'</button>':'';
+  const email='<label class="auth-lbl" for="aEmail">Email</label><div class="auth-f">'+ic('mail')+'<input class="field auth-in" id="aEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="'+esc(AV.email)+'" placeholder="you@example.com"></div>';
+  const pass=auto=>'<label class="auth-lbl" for="aPass">Password</label><div class="auth-f auth-pw">'+ic('lock')+'<input class="field auth-in" id="aPass" type="'+(AV.show?'text':'password')+'" autocomplete="'+auto+'" placeholder="'+(sc==='signup'?'At least 6 characters':'Your password')+'"><button class="auth-eye" data-action="authEye" type="button">'+(AV.show?'Hide':'Show')+'</button></div>';
+  const nameF='<label class="auth-lbl" for="aName">First name</label><div class="auth-f">'+ic('user')+'<input class="field auth-in" id="aName" autocomplete="given-name" autocapitalize="words" value="'+esc(AV.name)+'" placeholder="What should we call you?"></div>';
   let h='';
   if(sc==='start'){
-    h='<div class="auth-hero"><div class="auth-logo">'+logo+'</div><h1>Rexi Rise</h1><p>Wake up on time. Study with focus.<br>Keep your streak going.</p></div>'
-     +'<div class="auth-actions">'+err+gBtn+'<button class="btn btn-primary btn-block" data-action="authGo" data-s="signup">Sign up with email</button>'
+    h=close+'<div class="auth-hero"><div class="auth-logo">'+logo+'</div><h1>Strivo</h1><p>Wake up on time. Study with focus.<br>Keep your streak going.</p></div>'
+     +'<div class="auth-actions">'+err+'<button class="btn btn-block auth-cta" data-action="authGo" data-s="signup">Get started</button>'+gBtn
      +'<p class="auth-alt">Already have an account? <button class="link" data-action="authGo" data-s="login">Log in</button></p></div>';
-  } else if(sc==='signup'){
-    h=back+'<div class="auth-form"><h2>Create your account</h2><p class="auth-sub">Your alarms, timetable and progress are backed up, so you never lose them.</p>'+err
-     +'<label class="auth-lbl" for="aName">First name</label><input class="field auth-in" id="aName" autocomplete="given-name" autocapitalize="words" value="'+esc(AV.name)+'" placeholder="What should we call you?">'
-     +email+pass('new-password')
-     +'<button class="btn btn-primary btn-block auth-go" data-action="authSubmit"'+(busy?' disabled':'')+'>'+(busy?'Creating account…':'Create account')+'</button>'+or+gBtn
-     +'<p class="auth-alt">Already have an account? <button class="link" data-action="authGo" data-s="login">Log in</button></p></div>';
-  } else if(sc==='login'){
-    h=back+'<div class="auth-form"><h2>Welcome back</h2><p class="auth-sub">Log in to get your plan back.</p>'+err+email+pass('current-password')
-     +'<div class="auth-forgot"><button class="link" data-action="authGo" data-s="forgot">Forgot password?</button></div>'
-     +'<button class="btn btn-primary btn-block auth-go" data-action="authSubmit"'+(busy?' disabled':'')+'>'+(busy?'Logging in…':'Log in')+'</button>'+or+gBtn
-     +'<p class="auth-alt">New here? <button class="link" data-action="authGo" data-s="signup">Create an account</button></p></div>';
   } else {
-    h='<button class="auth-back" data-action="authGo" data-s="login" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>'
-     +'<div class="auth-form"><h2>Reset password</h2><p class="auth-sub">Enter your email and we’ll send you a link to set a new password.</p>'+err
-     +(AV.msg?'<div class="auth-ok" role="status">'+esc(AV.msg)+'</div>':'')+email
-     +'<button class="btn btn-primary btn-block auth-go" data-action="authSubmit"'+(busy?' disabled':'')+'>'+(busy?'Sending…':'Send reset link')+'</button>'
-     +'<p class="auth-alt"><button class="link" data-action="authGo" data-s="login">Back to log in</button></p></div>';
+    const fg=sc==='forgot';
+    const head=sc==='signup'?['Create your account','Your alarms, timetable and progress are backed up, so you never lose them.']:fg?['Reset password','Enter your email and we’ll send you a link to set a new password.']:['Welcome back','Log in to pick up where your plan left off.'];
+    h=close+'<div class="auth-top"><button class="auth-back" data-action="authGo" data-s="'+(fg?'login':'start')+'" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>'
+      +'<div class="auth-brand"><span class="auth-mini">'+logo+'</span>Strivo</div><h2>'+head[0]+'</h2><p class="auth-sub">'+head[1]+'</p></div><div class="auth-form">';
+    if(!fg)h+='<div class="theme-seg wide auth-tabs">'+[['login','Sign in'],['signup','Sign up']].map(([k,l])=>'<button class="'+(sc===k?'on':'')+'" data-action="authGo" data-s="'+k+'">'+l+'</button>').join('')+'</div>';
+    h+=err+(AV.msg?'<div class="auth-ok" role="status">'+esc(AV.msg)+'</div>':'');
+    if(sc==='signup')h+=nameF+email+pass('new-password');
+    else if(sc==='login')h+=email+pass('current-password')+'<div class="auth-forgot"><button class="link" data-action="authGo" data-s="forgot">Forgot password?</button></div>';
+    else h+=email;
+    h+='<button class="btn btn-primary btn-block auth-go'+(busy?' busy':AV.done?' done':'')+'" data-action="authSubmit"'+(busy||AV.done?' disabled':'')+' aria-label="'+(busy?(sc==='signup'?'Creating account':fg?'Sending':'Signing in'):AV.done?'Done':(sc==='signup'?'Create account':fg?'Send reset link':'Sign in'))+'">'+(busy?'<span class="spin"></span>':AV.done?svg('check',24,2.8):(sc==='signup'?'Create account':fg?'Send reset link':'Sign in'))+'</button>';
+    if(!fg)h+='<div class="auth-or"><span>or continue with</span></div>'+gBtn;
+    h+='<p class="auth-alt">'+(sc==='signup'?'Already have an account? <button class="link" data-action="authGo" data-s="login">Log in</button>':sc==='login'?'New here? <button class="link" data-action="authGo" data-s="signup">Create an account</button>':'<button class="link" data-action="authGo" data-s="login">Back to log in</button>')+'</p></div>';
   }
   el.innerHTML='<div class="auth-in-wrap auth-'+sc+'">'+h+'</div>';
 }
@@ -2203,7 +2480,7 @@ function alarmExtras(){const p=AP();return {vibrate:p.vibrate!==false,volume:Mat
 const SUPPORT_EMAIL='peteranu402@gmail.com';
 const SUPPORT_WHATSAPP='2347013814388'; // 0701 381 4388 in international format
 function openExternal(url){if(IS_APP){location.href=url;return;}try{window.open(url,'_blank')||(location.href=url);}catch(e){location.href=url;}}
-function supportWhatsApp(){openExternal('https://wa.me/'+SUPPORT_WHATSAPP+'?text='+encodeURIComponent('Hi Rexi Rise support 👋 (app v'+appVersion()+')\n\n'));}
+function supportWhatsApp(){openExternal('https://wa.me/'+SUPPORT_WHATSAPP+'?text='+encodeURIComponent('Hi Strivo support 👋 (app v'+appVersion()+')\n\n'));}
 function appVersion(){try{if(IS_APP&&window.AndroidAlarm.version)return window.AndroidAlarm.version();}catch(e){}return '1.1 (web)';}
 
 /* ---------- mission catalogue ---------- */
@@ -2350,7 +2627,7 @@ function checkSheet(){
 }
 
 /* ---------- Settings (Wayk-style groups) ---------- */
-function restrictedTip(){try{const st=IS_APP?nativeStatus():null;if(st&&parseInt(st.android,10)>=13)return '<p class="help" style="margin:8px 16px 12px">Is the Rexi Rise switch greyed out in Accessibility? Go to your phone’s <b>Settings → Apps → Rexi Rise</b>, tap <b>⋮</b> (top right) → <b>Allow restricted settings</b>, then try again.</p>';}catch(e){}return '';}
+function restrictedTip(){try{const st=IS_APP?nativeStatus():null;if(st&&parseInt(st.android,10)>=13)return '<p class="help" style="margin:8px 16px 12px">Is the Strivo switch greyed out in Accessibility? Go to your phone’s <b>Settings → Apps → Strivo</b>, tap <b>⋮</b> (top right) → <b>Allow restricted settings</b>, then try again.</p>';}catch(e){}return '';}
 function sRow(icon,label,sub,action,extra,right){return '<button class="set-row row-btn srow" data-action="'+action+'"'+(extra||'')+'><span class="s-ic">'+svg(icon,19)+'</span><div class="k">'+label+(sub?'<small>'+sub+'</small>':'')+'</div>'+(right||'')+'<span class="chev">›</span></button>';}
 function vSettings(){
   let h='';
@@ -2369,7 +2646,6 @@ function vSettings(){
     +sRow('help','Chat with us on WhatsApp','0701 381 4388','whatsapp')
     +sRow('mail','Email support',SUPPORT_EMAIL,'support',' data-k="support"')
     +sRow('bug','Report a bug','','support',' data-k="bug"')
-    +sRow('guide','Guide','Focus Mode, levels, missions and tips','tab',' data-tab="guide"')
     +'</div></div>';
   h+='<div><div class="h-sec"><h2>Legal</h2></div><div class="card">'
     +sRow('shield','Privacy Policy','','openSet',' data-k="privacy"')
@@ -2377,9 +2653,9 @@ function vSettings(){
     +'</div></div>';
   h+='<div><div class="h-sec"><h2>Account</h2></div><div class="card">';
   if(authOn()&&AUTH){const nm=AUTH.name||S.name||'',ini=(nm||AUTH.email||'?').trim().charAt(0).toUpperCase();h+='<button class="set-row row-btn srow" data-action="openSet" data-k="account"><span class="acct-av sm">'+esc(ini)+'</span><div class="k">Account settings<small>'+esc(AUTH.email||'')+' · appearance, your details</small></div><span class="chev">›</span></button>';}
-  else h+=sRow('user','Account & preferences','Appearance, your details, backup','openSet',' data-k="account"');
+  else h+=sRow('user','Account & preferences','Appearance, your details, backup','openSet',' data-k="account"')+(IS_APP?'':sRow('lock','Sign-in screens','Preview the login and sign-up design','authPreview'));
   h+='</div></div>';
-  h+='<p class="ver">Rexi Rise v'+esc(appVersion())+'<br>Made with ☀️ for early risers</p>';
+  h+='<p class="ver">Strivo v'+esc(appVersion())+'<br>Made with ☀️ for early risers</p>';
   return h;
 }
 function setSheet(){
@@ -2387,7 +2663,7 @@ function setSheet(){
   if(k==='alarmset'){
     let c=(IS_APP?'<div class="sh-label">General</div><div class="card">'+'<div class="set-row srow" style="border-top:none"><span class="s-ic">'+svg('vibrate',19)+'</span><div class="k">Vibration</div><button class="switch'+(p.vibrate!==false?' on':'')+'" data-action="apToggle" data-f="vibrate" role="switch" aria-checked="'+(p.vibrate!==false)+'" aria-label="Vibration"></button></div>'+'</div>':'')
      +'<p class="help">The alarm keeps ringing until you finish the mission. For speaking missions (affirmation, Bible verse) it goes quiet so the microphone can hear you. If you stop or leave, it rings again about a minute later.</p>'
-     +(IS_APP?'<div class="sh-label" style="margin-top:18px">Volume</div><p class="help" style="margin:0 2px 8px">Rexi Rise never rings below 60% of your phone’s maximum alarm volume.</p><div class="card"><div class="set-col"><div class="s-line"><span class="s-ic">'+svg('volume',19)+'</span><div class="k">Alarm volume</div><span class="muted" id="volTxt">'+(p.volume||100)+'%</span></div><input type="range" class="vol" min="60" max="100" step="5" value="'+(p.volume||100)+'" data-bind="vol" aria-label="Alarm volume"></div></div>':'<div class="card" style="margin-top:14px">'+sRow('volume','Alarm sound in the browser',S.sound?'On':'Off','toggleSound')+'</div>')
+     +(IS_APP?'<div class="sh-label" style="margin-top:18px">Volume</div><p class="help" style="margin:0 2px 8px">Strivo never rings below 60% of your phone’s maximum alarm volume.</p><div class="card"><div class="set-col"><div class="s-line"><span class="s-ic">'+svg('volume',19)+'</span><div class="k">Alarm volume</div><span class="muted" id="volTxt">'+(p.volume||100)+'%</span></div><input type="range" class="vol" min="60" max="100" step="5" value="'+(p.volume||100)+'" data-bind="vol" aria-label="Alarm volume"></div></div>':'<div class="card" style="margin-top:14px">'+sRow('volume','Alarm sound in the browser',S.sound?'On':'Off','toggleSound')+'</div>')
      +(IS_APP?'<button class="btn btn-ghost btn-block" style="margin-top:16px" data-action="testAlarm">'+svg('play',15)+' Test a real alarm in 10 seconds</button>':'');
     return {title:'Alarm settings',content:c,foot:''};
   }
@@ -2397,32 +2673,32 @@ function setSheet(){
     if(st){
       const vol=alarmExtras().volume,maker=String(st.maker||'');
       const checks=[
-        ['bell','Notifications',st.notif!==false,'Rexi Rise can show alarm notifications','Turned off — alarms can’t show','notif'],
+        ['bell','Notifications',st.notif!==false,'Strivo can show alarm notifications','Turned off — alarms can’t show','notif'],
         ['moon','Do Not Disturb',st.dnd!==false,'Do Not Disturb won’t silence your alarm','Do Not Disturb is blocking alarms right now','dnd'],
         ['alarms','Exact alarm timing',st.exact!==false,'Alarms ring at the exact minute','Alarms may ring late','exact'],
-        ['target','Full-screen alarm',st.fullScreen!==false,'The alarm takes over your lock screen','You’ll only get a small notification','fullscreen'],
-        ['gear','Battery use',st.battery!==false,'Rexi Rise is allowed to run in the background','Your phone may put Rexi Rise to sleep','battery'],
-        ['alert','Background restrictions',st.bg!==false,'Rexi Rise isn’t restricted in the background','Android is restricting Rexi Rise in the background','bg'],
+        ['target','Full-screen alarm',st.fullScreen!==false,'The alarm takes over your lock screen','You’ll only get a small notification. Turn on “Display over other apps” to fix it for good','overlay'],
+        ['gear','Battery use',st.battery!==false,'Strivo is allowed to run in the background','Your phone may put Strivo to sleep','battery'],
+        ['alert','Background restrictions',st.bg!==false,'Strivo isn’t restricted in the background','Android is restricting Strivo in the background','bg'],
       ];
       const bad=checks.filter(x=>!x[2]).length;
-      c+='<p class="sub" style="margin:0 0 16px">'+(bad?bad+' thing'+(bad===1?' needs':'s need')+' fixing. Tap <b>Fix</b> next to each one.':'Everything looks good. If alarms still fail, your phone may be putting Rexi Rise to sleep — check the tips below.')+'</p>';
+      c+='<p class="sub" style="margin:0 0 16px">'+(bad?bad+' thing'+(bad===1?' needs':'s need')+' fixing. Tap <b>Fix</b> next to each one.':'Everything looks good. If alarms still fail, your phone may be putting Strivo to sleep — check the tips below.')+'</p>';
       c+='<div class="sh-label">System checks</div><div class="card">'+checks.map((x,i)=>'<div class="set-row srow"'+(i?'':' style="border-top:none"')+'><span class="s-ic">'+svg(x[0],19)+'</span><div class="k">'+x[1]+'<small>'+(x[2]?x[3]:x[4])+'</small></div>'+(x[2]?'<span class="ok-tick">'+svg('check',14,3)+'</span>':'<button class="btn btn-primary btn-sm" data-action="fixPerm" data-w="'+x[5]+'">Fix</button>')+'</div>').join('')
         +'<button class="set-row row-btn srow" data-action="openSet" data-k="alarmset"><span class="s-ic">'+svg('volume',19)+'</span><div class="k">Alarm volume<small>Rings at '+vol+'% of your phone’s maximum — never below 60%.</small></div><span class="chev">›</span></button></div>';
       const tips={
-        xiaomi:['Xiaomi / Redmi / POCO: turn on Autostart','Settings → Apps → Manage apps → Rexi Rise → turn on <b>Autostart</b>, and set Battery saver to <b>No restrictions</b>. Without Autostart, MIUI blocks alarms after you swipe the app away.'],
-        tecno:['Tecno: allow Auto-start','Open <b>Phone Master</b> → App management → Auto-start management → turn on Rexi Rise. In Settings → Battery, set Rexi Rise to <b>Don’t optimise</b>.'],
-        infinix:['Infinix: allow Auto-start','Open <b>Phone Master</b> → App management → Auto-start management → turn on Rexi Rise. In Settings → Battery, set Rexi Rise to <b>Don’t optimise</b>.'],
-        itel:['itel: allow Auto-start','Open <b>Phone Master</b> → Auto-start management → turn on Rexi Rise, and remove it from battery optimisation.'],
-        samsung:['Samsung: never put Rexi Rise to sleep','Settings → Battery → Background usage limits → make sure Rexi Rise is <b>not</b> in “Sleeping apps” or “Deep sleeping apps”. Add it to <b>Never sleeping apps</b>.'],
-        oppo:['OPPO: allow Auto launch','Settings → Apps → Auto launch → turn on Rexi Rise. In Battery, allow background activity.'],
-        realme:['realme: allow Auto launch','Settings → Apps → Auto launch → turn on Rexi Rise. In Battery, allow background activity.'],
-        oneplus:['OnePlus: allow background activity','Settings → Battery → Battery optimisation → Rexi Rise → <b>Don’t optimise</b>. Also lock the app in recent apps.'],
-        vivo:['vivo: allow background power use','Settings → Battery → Background power consumption → turn on Rexi Rise, and allow Auto-start in i Manager.'],
-        huawei:['Huawei: manage launch manually','Settings → Battery → App launch → Rexi Rise → switch to <b>Manage manually</b> and turn on all three options.'],
-        honor:['Honor: manage launch manually','Settings → Battery → App launch → Rexi Rise → switch to <b>Manage manually</b> and turn on all three options.']
+        xiaomi:['Xiaomi / Redmi / POCO: turn on Autostart','Settings → Apps → Manage apps → Strivo → turn on <b>Autostart</b>, and set Battery saver to <b>No restrictions</b>. Without Autostart, MIUI blocks alarms after you swipe the app away.'],
+        tecno:['Tecno: allow Auto-start','Open <b>Phone Master</b> → App management → Auto-start management → turn on Strivo. In Settings → Battery, set Strivo to <b>Don’t optimise</b>.'],
+        infinix:['Infinix: allow Auto-start','Open <b>Phone Master</b> → App management → Auto-start management → turn on Strivo. In Settings → Battery, set Strivo to <b>Don’t optimise</b>.'],
+        itel:['itel: allow Auto-start','Open <b>Phone Master</b> → Auto-start management → turn on Strivo, and remove it from battery optimisation.'],
+        samsung:['Samsung: never put Strivo to sleep','Settings → Battery → Background usage limits → make sure Strivo is <b>not</b> in “Sleeping apps” or “Deep sleeping apps”. Add it to <b>Never sleeping apps</b>.'],
+        oppo:['OPPO: allow Auto launch','Settings → Apps → Auto launch → turn on Strivo. In Battery, allow background activity.'],
+        realme:['realme: allow Auto launch','Settings → Apps → Auto launch → turn on Strivo. In Battery, allow background activity.'],
+        oneplus:['OnePlus: allow background activity','Settings → Battery → Battery optimisation → Strivo → <b>Don’t optimise</b>. Also lock the app in recent apps.'],
+        vivo:['vivo: allow background power use','Settings → Battery → Background power consumption → turn on Strivo, and allow Auto-start in i Manager.'],
+        huawei:['Huawei: manage launch manually','Settings → Battery → App launch → Strivo → switch to <b>Manage manually</b> and turn on all three options.'],
+        honor:['Honor: manage launch manually','Settings → Battery → App launch → Strivo → switch to <b>Manage manually</b> and turn on all three options.']
       };
       const key=Object.keys(tips).find(k=>maker.includes(k))||(maker.includes('redmi')||maker.includes('poco')?'xiaomi':null);
-      const tip=key?tips[key]:['Keep Rexi Rise awake','Don’t force-stop the app, and keep it out of any battery “sleep” or “optimise” list in your phone’s Settings.'];
+      const tip=key?tips[key]:['Keep Strivo awake','Don’t force-stop the app, and keep it out of any battery “sleep” or “optimise” list in your phone’s Settings.'];
       c+='<div class="sh-label" style="margin-top:18px">Your phone</div><div class="card help-card"><span class="s-ic">'+svg('vibrate',19)+'</span><div><p style="color:var(--ink);font-weight:700;margin-bottom:6px">'+tip[0]+'</p><p>'+tip[1]+'</p>'+(key&&key!=='samsung'?'<button class="btn btn-ghost btn-sm" style="margin-top:6px" data-action="fixPerm" data-w="autostart">Open the setting</button>':'')+'</div></div>';
     }
     c+='<div class="sh-label" style="margin-top:18px">How the alarm works</div><div class="card help-card"><span class="s-ic">'+svg('info',19)+'</span><div><p>The alarm keeps ringing until you finish your mission. Speaking missions go quiet so the mic can hear you — if you leave before finishing, it rings again about a minute later.</p>'+(IS_APP?'<p>Swiping the notification away only hides it — the alarm keeps going.</p>':'')+'<p>To fully stop it, finish your mission (or snooze, if snooze is on).</p></div></div>';
@@ -2436,10 +2712,10 @@ function setSheet(){
     c+='<div class="set-row"><div class="k">Talking alerts<small>A voice tells you about breaks and your goal.</small></div><button class="switch'+(f.voice?' on':'')+'" data-action="fVoice" role="switch" aria-checked="'+!!f.voice+'" aria-label="Talking alerts"></button></div>';
     {const st=IS_APP?nativeStatus():null,dnd=!st||st.dndAccess!==false,ov=!st||st.overlay!==false;
     c+='<div class="set-row"><div class="k">Silence notifications while studying<small>'+(IS_APP?'Only calls (and alarms) come through during study time. Notifications come back on breaks and when the session ends.':'Available in the Android app.')+'</small></div><button class="switch'+(S.focus.silence!==false?' on':'')+'" data-action="fSilence" role="switch" aria-checked="'+(S.focus.silence!==false)+'" aria-label="Silence notifications while studying"></button></div>';
-    if(IS_APP&&S.focus.silence!==false&&!dnd)c+='<div class="set-row"><div class="k">Allow Do Not Disturb access<small>One-time: find Rexi Rise in the list and switch it on.</small></div><button class="btn btn-primary btn-sm" data-action="fixPerm" data-w="dndaccess">Allow</button></div>';
-    if(IS_APP&&!ov)c+='<div class="set-row"><div class="k">Bring me back after breaks<small>Allow “Display over other apps” so Rexi Rise can always return you to the study page when a break ends.</small></div><button class="btn btn-primary btn-sm" data-action="fixPerm" data-w="overlay">Allow</button></div>';}
-    c+='<div class="set-col"><div class="k">Phone lock while studying<small>'+(IS_APP?'Breaks always unlock your phone.':'Available in the Android app.')+'</small></div><div class="lock-opts">'+[['off','Off','Just the timer'],['pin','Strict lock','Only Rexi Rise, calls and apps you allow'],['block','Block apps','Blocks only the apps you choose']].map(([kk,l,d])=>'<button class="lock-opt'+(f.lock===kk?' on':'')+'" data-action="fLock" data-l="'+kk+'"'+(!IS_APP&&kk!=='off'?' disabled':'')+'><b>'+l+'</b><small>'+d+'</small></button>').join('')+'</div>';
-    if(IS_APP&&f.lock==='pin'){const on=blockerOn(),al=(f.allowed||[]).length;c+='<div class="block-cfg"><button class="set-row row-btn" data-action="pickAllowed"><div class="k">Allowed apps<small>'+(al?al+' of 5 allowed — e.g. calculator, PDF reader':'None — only Rexi Rise and calls')+'</small></div><span class="chev">›</span></button>'+(on?'<div class="set-row"><div class="k">'+ico('checkCircle')+'Strict lock is ready<small>Home screen, recent apps, Settings and every other app bounce you back to the timer. Breaks unlock your phone.</small></div></div>':'<div class="set-row"><div class="k">Turn on the lock<small>One-time setup in your phone’s Accessibility settings.</small></div><button class="btn btn-primary btn-sm" data-action="fixPerm" data-w="accessibility">Turn on</button></div>'+restrictedTip())+'</div>';}
+    if(IS_APP&&S.focus.silence!==false&&!dnd)c+='<div class="set-row"><div class="k">Allow Do Not Disturb access<small>One-time: find Strivo in the list and switch it on.</small></div><button class="btn btn-primary btn-sm" data-action="fixPerm" data-w="dndaccess">Allow</button></div>';
+    if(IS_APP&&!ov)c+='<div class="set-row"><div class="k">Bring me back after breaks<small>Allow “Display over other apps” so Strivo can always return you to the study page when a break ends.</small></div><button class="btn btn-primary btn-sm" data-action="fixPerm" data-w="overlay">Allow</button></div>';}
+    c+='<div class="set-col"><div class="k">Phone lock while studying<small>'+(IS_APP?'Breaks always unlock your phone.':'Available in the Android app.')+'</small></div><div class="lock-opts">'+[['off','Off','Just the timer'],['pin','Strict lock','Only Strivo, calls and apps you allow'],['block','Block apps','Blocks only the apps you choose']].map(([kk,l,d])=>'<button class="lock-opt'+(f.lock===kk?' on':'')+'" data-action="fLock" data-l="'+kk+'"'+(!IS_APP&&kk!=='off'?' disabled':'')+'><b>'+l+'</b><small>'+d+'</small></button>').join('')+'</div>';
+    if(IS_APP&&f.lock==='pin'){const on=blockerOn(),al=(f.allowed||[]).length;c+='<div class="block-cfg"><button class="set-row row-btn" data-action="pickAllowed"><div class="k">Allowed apps<small>'+(al?al+' of 5 allowed — e.g. calculator, PDF reader':'None — only Strivo and calls')+'</small></div><span class="chev">›</span></button>'+(on?'<div class="set-row"><div class="k">'+ico('checkCircle')+'Strict lock is ready<small>Home screen, recent apps, Settings and every other app bounce you back to the timer. Breaks unlock your phone.</small></div></div>':'<div class="set-row"><div class="k">Turn on the lock<small>One-time setup in your phone’s Accessibility settings.</small></div><button class="btn btn-primary btn-sm" data-action="fixPerm" data-w="accessibility">Turn on</button></div>'+restrictedTip())+'</div>';}
     if(IS_APP&&f.lock==='block'){const on=blockerOn();c+='<div class="block-cfg"><button class="set-row row-btn" data-action="pickApps"><div class="k">Apps to block<small>'+(f.blocked.length?f.blocked.length+' app'+(f.blocked.length===1?'':'s')+' chosen':'None chosen yet')+'</small></div><span class="chev">›</span></button>'+(on?'':'<div class="set-row"><div class="k">Turn on the blocker<small>One-time setup in your phone’s Accessibility settings.</small></div><button class="btn btn-primary btn-sm" data-action="fixPerm" data-w="accessibility">Turn on</button></div>'+restrictedTip())+'</div>';}
     c+='</div></div>';
     return {title:'Focus Mode',content:c,foot:''};
@@ -2455,7 +2731,7 @@ function setSheet(){
       c+='<div class="acct-head"><span class="acct-av">'+esc(ini)+'</span><b>'+esc(nm||'Your account')+'</b><small>'+esc(AUTH.email||'')+(AUTH.provider==='google'?' · Google':'')+'</small></div>';
       c+='<div class="card"><div class="set-row" style="border-top:none"><div class="k">'+(AUTH.pending?'Choose which plan to keep':ico('checkCircle')+'Saved to your account')+'<small id="syncTxt">'+(AUTH.pending?(AUTH.offline?'Couldn’t reach your account yet':'This phone and your account have different plans'):'Everything saves automatically · last saved '+ago(AUTH.lastSync))+'</small></div>'+(AUTH.pending?'<button class="btn btn-primary btn-sm" data-action="syncNow">Choose</button>':'')+'</div></div>';
     }
-    c+='<div class="sh-label" style="margin-top:18px">Preferences</div><div class="card">'+(IS_APP?'<div class="set-row srow" style="border-top:none"><span class="s-ic">'+svg('bell',19)+'</span><div class="k">Daily focus notification<small>Today’s Focus from your home screen every morning at 7:00 AM</small></div><button class="switch'+(S.dailyQuote!==false?' on':'')+'" data-action="toggleQuote" role="switch" aria-checked="'+(S.dailyQuote!==false)+'" aria-label="Daily focus notification"></button></div>':'')+'<div class="set-col srow"><div class="s-line"><span class="s-ic">'+svg('moon',19)+'</span><div class="k">Appearance</div></div><div class="theme-seg wide" role="radiogroup" aria-label="Theme">'+[['system','System'],['dark','Dark'],['light','Light']].map(([k,l])=>'<button role="radio" aria-checked="'+(S.theme===k)+'" class="'+(S.theme===k?'on':'')+'" data-action="theme" data-t="'+k+'">'+l+'</button>').join('')+'</div></div>'+sRow('user','Your details',esc([S.name,S.semester,S.year].filter(Boolean).join(' · ')||'Name, semester and year'),'openSetSub',' data-k="details"')+'</div>';
+    c+='<div class="sh-label" style="margin-top:18px">Preferences</div><div class="card">'+(IS_APP?'<div class="set-row srow" style="border-top:none"><span class="s-ic">'+svg('bell',19)+'</span><div class="k">Daily focus notification<small>Your focus message at 7:00 AM and 6:30 PM, with its own chime</small></div><button class="switch'+(S.dailyQuote!==false?' on':'')+'" data-action="toggleQuote" role="switch" aria-checked="'+(S.dailyQuote!==false)+'" aria-label="Daily focus notification"></button></div>':'')+'<div class="set-col srow"><div class="s-line"><span class="s-ic">'+svg('moon',19)+'</span><div class="k">Appearance</div></div><div class="theme-seg wide" role="radiogroup" aria-label="Theme">'+[['system','System'],['dark','Dark'],['light','Light']].map(([k,l])=>'<button role="radio" aria-checked="'+(S.theme===k)+'" class="'+(S.theme===k?'on':'')+'" data-action="theme" data-t="'+k+'">'+l+'</button>').join('')+'</div></div>'+sRow('user','Your details',esc([S.name,S.semester,S.year].filter(Boolean).join(' · ')||'Name, semester and year'),'openSetSub',' data-k="details"')+'</div>';
     if(!(authOn()&&AUTH))c+='<div class="sh-label" style="margin-top:18px">Backup file</div><div class="card">'+sRow('save','Download backup','Save a copy of your plan as a file','backup')+sRow('repeat','Restore from a file','','restore')+'</div>';
     if(authOn()&&AUTH)c+='<div class="card" style="margin-top:18px"><button class="set-row row-btn" style="border-top:none" data-action="logout"><div class="k">Log out</div><span class="chev">›</span></button><button class="set-row row-btn" data-action="deleteAccount"><div class="k danger-tx">Delete account</div><span class="chev">›</span></button></div>';
     return {title:authOn()&&AUTH?'Account settings':'Account & preferences',content:c,foot:''};
@@ -2465,23 +2741,23 @@ function setSheet(){
   return {title:'',content:'',foot:''};
 }
 function supportMail(kind){
-  const subj={feedback:'Rexi Rise feedback / feature request',support:'Rexi Rise — I need help',bug:'Rexi Rise — bug report',alarm:'Rexi Rise — my alarm isn’t working'}[kind]||'Rexi Rise';
+  const subj={feedback:'Strivo feedback / feature request',support:'Strivo — I need help',bug:'Strivo — bug report',alarm:'Strivo — my alarm isn’t working'}[kind]||'Strivo';
   let info='';try{const st=nativeStatus();info='\n\n— Device details —\nApp: v'+appVersion()+'\nDevice: '+navigator.userAgent+(st?'\nPermissions: '+JSON.stringify(st):'');}catch(e){}
   const body=(kind==='bug'?'What happened?\n\nWhat did you expect?\n':kind==='feedback'?'My idea:\n':'How can we help?\n')+info;
   const url='mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
   openExternal(url);
 }
 const PRIVACY_HTML='<p class="muted">Last updated: October 2026</p>'
- +'<h4>What Rexi Rise stores</h4><p>Your plan — courses, timetable, alarms, study sessions, streaks and settings — is saved on your phone. When you create an account, a copy is also backed up to our online database (Google Firebase) so you can restore it on another phone.</p>'
+ +'<h4>What Strivo stores</h4><p>Your plan — courses, timetable, alarms, study sessions, streaks and settings — is saved on your phone. When you create an account, a copy is also backed up to our online database (Google Firebase) so you can restore it on another phone.</p>'
  +'<h4>Your account</h4><p>We keep your name, email address and a secure sign-in token. If you use Google sign-in, Google shares your name and email with us. We never see your Google password.</p>'
- +'<h4>Microphone</h4><p>The microphone is used only while you do a speaking mission (affirmation or Bible verse). Your phone’s speech service turns your words into text so the app can check them. Rexi Rise does not record or keep any audio.</p>'
- +'<h4>Other permissions</h4><p>Alarms, notifications, full-screen and battery permissions are only used to make alarms ring on time. Rexi Rise uses Accessibility only during study sessions: to see which app is open so it can send you back to the timer, to show a full-screen “back to studying” cover when a break ends, and to turn the screen off after your phone’s screen timeout. “Display over other apps” is used for the same return-to-study cover. Do Not Disturb access is used only to silence other notifications during study time (calls still ring) and your previous setting is restored afterwards. Nothing is recorded or sent anywhere.</p>'
+ +'<h4>Microphone</h4><p>The microphone is used only while you do a speaking mission (affirmation or Bible verse). Your phone’s speech service turns your words into text so the app can check them. Strivo does not record or keep any audio.</p>'
+ +'<h4>Other permissions</h4><p>Alarms, notifications, full-screen and battery permissions are only used to make alarms ring on time. Strivo uses Accessibility only during study sessions: to see which app is open so it can send you back to the timer, to show a full-screen “back to studying” cover when a break ends, and to turn the screen off after your phone’s screen timeout. “Display over other apps” is used for the same return-to-study cover. Do Not Disturb access is used only to silence other notifications during study time (calls still ring) and your previous setting is restored afterwards. Nothing is recorded or sent anywhere.</p>'
  +'<h4>What we don’t do</h4><p>No ads. We don’t sell or share your data with anyone.</p>'
  +'<h4>Deleting your data</h4><p>Settings → Account → Delete account permanently removes your account and online backup. Logging out removes your plan from that phone.</p>'
  +'<h4>Contact</h4><p>Questions? Email <b>'+SUPPORT_EMAIL+'</b> or WhatsApp <b>0701 381 4388</b>.</p>';
 const TERMS_HTML='<p class="muted">Last updated: October 2026</p>'
- +'<h4>Using Rexi Rise</h4><p>Rexi Rise is a free study planner and alarm app from Rexi Academy. Use it for your own personal studies.</p>'
- +'<h4>Alarms</h4><p>We work hard to make alarms reliable, but they depend on your phone’s settings, battery and Android version. Don’t rely on Rexi Rise alone for anything critical, like an exam or a flight — set a backup alarm.</p>'
+ +'<h4>Using Strivo</h4><p>Strivo is a free study planner and alarm app from Rexi Academy. Use it for your own personal studies.</p>'
+ +'<h4>Alarms</h4><p>We work hard to make alarms reliable, but they depend on your phone’s settings, battery and Android version. Don’t rely on Strivo alone for anything critical, like an exam or a flight — set a backup alarm.</p>'
  +'<h4>Your account</h4><p>Keep your password safe. You are responsible for activity on your account. You can delete it at any time in Settings.</p>'
  +'<h4>Content</h4><p>Built-in Bible mission verses use the New King James Version, followed by the New Living Translation when available. Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved. NLT © Tyndale House Foundation. Quiz questions and affirmations are provided for motivation and fun.</p>'
  +'<h4>No warranty</h4><p>The app is provided “as is”, without warranties of any kind. To the extent the law allows, Rexi Academy is not liable for missed alarms, lost data or any loss from using the app.</p>'
@@ -2543,7 +2819,7 @@ function recapSlides(count){
   }
   if(L.name){const icons={7:'sprout',14:'flame',30:'crown',60:'rocket'};
     sl.push('<div class="rc-k">Level unlocked</div><div class="rc-lvl">'+svg(icons[L.at]||'star',58,1.7)+'</div><div class="rc-h2">'+esc(L.name)+'</div><div class="rc-sub">'+esc(L.d||'')+(L.d?'. ':'')+'Reward yourself: '+esc(String(L.reward||'').replace(/^A /,'a '))+'.</div><div class="rc-pips">'+LEVELS.map(l=>'<span class="'+(l.at<=count?'on':'')+'"><i></i>'+l.at+'d</span>').join('')+'</div>');}
-  sl.push('<div class="rc-confetti">'+confettiHTML(60)+'</div><div class="rc-sub">Keep studying with</div><div class="rc-h1">Rexi Rise</div>');
+  sl.push('<div class="rc-confetti">'+confettiHTML(60)+'</div><div class="rc-sub">Keep studying with</div><div class="rc-h1">Strivo</div>');
   return sl;
 }
 function confettiHTML(n){const colors=['#E2734A','#C4572F','#2E9E5B','#3B82F6','#E0457B','#F3C2A8'];let c='';for(let i=0;i<n;i++)c+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*30).toFixed(1)+'%;background:'+colors[i%colors.length]+';transform:rotate('+Math.floor(Math.random()*360)+'deg);animation-delay:'+(Math.random()*.8).toFixed(2)+'s"></i>';return c;}
@@ -2583,12 +2859,12 @@ function setupItems(){
   const items=[
     {k:'notif',ic:'bell',ok:st.notif!==false,t:'Notifications',d:'So alarms, break and goal alerts can show.',h:'Tap Allow.'},
     {k:'battery',ic:'zap',ok:st.battery!==false&&st.bg!==false,t:'Battery: Unrestricted',d:'Your phone won’t hold alarms back to save power.',w:st.battery===false?'battery':'bg',h:st.battery===false?'Tap Allow.':'Tap Battery, choose Unrestricted, then press Back.'},
-    {k:'accessibility',ic:'shield',ok:blockerOn(),t:'Rexi Rise accessibility',d:'For the study lock, the return after breaks and the screen timeout.',h:'Open Rexi Rise, switch it on, then press Back.'},
-    {k:'dndaccess',ic:'moon',ok:st.dndAccess!==false,t:'Do Not Disturb access',d:'Only calls come through while you study.',h:'Turn on Rexi Rise, then press Back.'},
+    {k:'accessibility',ic:'shield',ok:blockerOn(),t:'Strivo accessibility',d:'For the study lock, the return after breaks and the screen timeout.',h:'Open Strivo, switch it on, then press Back.'},
+    {k:'dndaccess',ic:'moon',ok:st.dndAccess!==false,t:'Do Not Disturb access',d:'Only calls come through while you study.',h:'Turn on Strivo, then press Back.'},
     {k:'overlay',ic:'missionMode',ok:st.overlay!==false,t:'Display over other apps',d:'Brings you back to the study page when a break ends.',h:'Switch it on, then press Back.'},
-    {k:'fullscreen',ic:'alarms',ok:st.fullScreen!==false,t:'Full-screen alarms',d:'The alarm appears over your lock screen.',h:'Switch it on, then press Back.'},
+    {k:'fullscreen',ic:'alarms',ok:st.fullScreen!==false,w:'overlay',t:'Full-screen alarms',d:'The alarm appears over your lock screen.',h:'Switch on Display over other apps, then press Back.'},
     {k:'exact',ic:'alarmClock',ok:st.exact!==false,t:'Alarms & reminders',d:'Alarms ring at the exact minute.',h:'Switch it on, then press Back.'}];
-  if(oem)items.push({k:'autostart',ic:'rocket',ok:!!S.autostartDone,manual:true,t:'Auto-start',d:'In your phone’s phone-manager or security app.',h:'Find Rexi Rise, switch it on, then press Back.'});
+  if(oem)items.push({k:'autostart',ic:'rocket',ok:!!S.autostartDone,manual:true,t:'Auto-start',d:'In your phone’s phone-manager or security app.',h:'Find Strivo, switch it on, then press Back.'});
   return items;
 }
 function setupLeft(){return IS_APP?setupItems().filter(i=>!i.ok).length:0;}
@@ -2625,7 +2901,7 @@ function setupSheet(){
     const it=items.find(x=>x.k===r.queue[r.i])||items[0],n=r.queue.length;
     let c='<div class="gs-steps">'+r.queue.map((_,k)=>'<i class="'+(k<r.i?'done':k===r.i?'on':'')+'"></i>').join('')+'</div>';
     c+='<div class="gs-step"><span class="gs-ic">'+svg(it.ic,30,1.9)+'</span>'+head('Step '+(r.i+1)+' of '+n,it.t)+'<p class="gs-sub">'+it.h+'</p>';
-    if(r.ask)c+='<p class="gs-q">Did you switch on Rexi Rise?</p><div class="gs-row"><button class="btn btn-ghost" data-action="setupAuto" data-v="0">Not yet</button><button class="btn btn-primary" data-action="setupAuto" data-v="1">Yes</button></div>';
+    if(r.ask)c+='<p class="gs-q">Did you switch on Strivo?</p><div class="gs-row"><button class="btn btn-ghost" data-action="setupAuto" data-v="0">Not yet</button><button class="btn btn-primary" data-action="setupAuto" data-v="1">Yes</button></div>';
     else c+='<p class="gs-wait">'+(r.waiting?'Waiting for you to come back…':'Opening your phone’s settings…')+'</p>';
     c+='</div>';
     return {title:'Phone setup',content:c,foot:'<button class="btn btn-ghost btn-block gs-again" data-action="setupAgain">Open settings again</button><button class="link skip" data-action="setupSkip">Skip this step</button>'};
@@ -2641,7 +2917,7 @@ function permProblems(){
   const st=nativeStatus();if(!st)return [];
   const out=[];
   if(st.notif===false)out.push(['notif','Allow notifications','Needed so the alarm can show.']);
-  if(st.fullScreen===false)out.push(['fullscreen','Allow full-screen alarms','Lets the alarm appear over your lock screen.']);
+  if(st.fullScreen===false)out.push(['overlay','Let the alarm open over your lock screen','Turn on “Display over other apps” for Strivo. Unlike full-screen alerts, Android keeps it on after updates.']);
   if(st.exact===false)out.push(['exact','Allow alarms & reminders','So alarms ring at the exact minute.']);
   if(st.battery===false)out.push(['battery','Don’t optimise battery for this app','Stops your phone from silencing alarms to save power.']);
   if(st.bg===false)out.push(['bg','Remove background restriction','In App info → Battery, choose Unrestricted so alarms can ring while the app is closed.']);
@@ -2685,8 +2961,7 @@ function alarmMenuHTML(){
   const ic=d=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
   const opt=(k,l,d)=>'<button class="al-mi" role="menuitemradio" aria-checked="'+(by===k)+'" data-action="alarmSort" data-s="'+k+'">'+ic(d)+'<span>'+l+'</span>'+(by===k?'<i class="al-ok">'+svg('check',16,2.4)+'</i>':'')+'</button>';
   return '<div class="al-scrim" data-action="alarmMenuClose"></div><div class="al-menu" role="menu">'
-    +'<button class="al-mi" role="menuitem" data-action="alarmNew">'+ic('<path d="M12 5v14M5 12h14"/>')+'<span>New Alarm</span></button>'
-    +'<div class="al-sep"></div><div class="al-lbl">Sort by</div>'
+    +'<div class="al-lbl">Sort by</div>'
     +opt('time','Time','<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')
     +opt('active','Active first','<path fill="currentColor" stroke="none" d="M13 2 5 13.5h6L10 22l8-11.5h-6Z"/>')
     +opt('type','Mission vs Normal','<rect x="4" y="5" width="16" height="6" rx="1.5" fill="currentColor" stroke="none"/><rect x="4" y="13" width="16" height="6" rx="1.5" fill="currentColor" stroke="none"/>')
@@ -2701,18 +2976,18 @@ function homeAlarms(){
     if(st&&st.lateMin>=2&&st.lateDue&&Date.now()-st.lateDue<7*86400000){
       const at=new Date(st.lateDue).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),maker=String(st.maker||'');
       const oem=/xiaomi|redmi|poco|tecno|infinix|itel|oppo|realme|vivo|huawei|honor|oneplus/.test(maker);
-      h+='<div class="card perm late-alarm"><div class="perm-head">'+svg('alert',20)+'<div><b>Your '+at+' alarm rang '+st.lateMin+' min late</b><span>Your phone held Rexi Rise back while it was closed. Fix these so alarms ring on time:</span></div></div>'
+      h+='<div class="card perm late-alarm"><div class="perm-head">'+svg('alert',20)+'<div><b>Your '+at+' alarm rang '+st.lateMin+' min late</b><span>Your phone held Strivo back while it was closed. Fix these so alarms ring on time:</span></div></div>'
         +'<div class="set-row"><div class="k">Battery: Unrestricted<small>App info → Battery → Unrestricted / No restrictions</small></div><button class="btn btn-primary btn-sm" data-action="fixPerm" data-w="battery">Fix</button></div>'
         +(oem?'<div class="set-row"><div class="k">Allow auto-start<small>Your phone’s phone manager / security app</small></div><button class="btn btn-primary btn-sm" data-action="fixPerm" data-w="autostart">Fix</button></div>':'')
-        +'<div class="set-row"><div class="k">Don’t swipe Rexi Rise away<small>Closing it from Recent apps can stop alarms on some phones</small></div><button class="btn btn-ghost btn-sm" data-action="lateOk">Got it</button></div></div>';
+        +'<div class="set-row"><div class="k">Don’t swipe Strivo away<small>Closing it from Recent apps can stop alarms on some phones</small></div><button class="btn btn-ghost btn-sm" data-action="lateOk">Got it</button></div></div>';
     }
     if(probs.length)h+='<div class="card perm"><div class="perm-head">'+svg('bell',20)+'<div><b>Finish setting up alarms</b><span>Your phone needs these so alarms can wake you.</span></div></div>'+probs.map(p=>'<div class="set-row"><div class="k">'+p[1]+'<small>'+p[2]+'</small></div><button class="btn btn-primary btn-sm" data-action="fixPerm" data-w="'+p[0]+'">Fix</button></div>').join('')+'</div>';
   }
-  h+='<div class="alarm-list"><div class="h-sec al-head"><h2>Alarms</h2><button class="al-more" data-action="alarmMenu" aria-label="Alarm menu" aria-haspopup="menu" aria-expanded="'+ALARM_MENU+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>'+(ALARM_MENU?alarmMenuHTML():'')+'</div>';
-  if(!S.wakeAlarms.length)h+='<div class="nice-empty">'+mascot('sleepy',96)+'<b>No alarms yet</b><span>Set one and Rexi Rise will make sure you get up.</span><button class="btn btn-primary" data-action="newAlarm">'+svg('plus',16,2.4)+'Add an alarm</button></div>';
-  else h+='<div class="stack">'+alarmOrder().map(i=>{const a=S.wakeAlarms[i];return '<div class="card alarm-row'+(a.on?'':' off')+'" data-action="editAlarm" data-i="'+i+'" role="button" tabindex="0" aria-label="Edit alarm '+fmt12(a.time)+'">'+
+  h+='<div class="alarm-list"><div class="h-sec al-head"><h2>Your alarms</h2><button class="al-more" data-action="alarmMenu" aria-label="Alarm menu" aria-haspopup="menu" aria-expanded="'+ALARM_MENU+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>'+(ALARM_MENU?alarmMenuHTML():'')+'</div>';
+  if(!S.wakeAlarms.length)h+='<div class="nice-empty"><span class="ne-ic">'+svg('alarmClock',32,1.8)+'</span><b>No alarms yet</b><span>Tap + to set one. Strivo will make sure you get up.</span></div>';
+  else h+='<div class="stack">'+alarmOrder().map(i=>{const a=S.wakeAlarms[i];return '<div class="sw" data-noswipe><div class="sw-acts"><button class="sw-b ed" data-action="editAlarm" data-i="'+i+'">'+svg('pencil',18,2)+'<span>Edit</span></button><button class="sw-b del" data-action="swDelAlarm" data-i="'+i+'">'+svg('trash',18,2)+'<span>Delete</span></button></div><div class="card alarm-row sw-row'+(a.on?'':' off')+'" data-action="editAlarm" data-i="'+i+'" role="button" tabindex="0" aria-label="Edit alarm '+fmt12(a.time)+'">'+
       '<div class="ar-main"><div class="ar-sub">'+alarmSub(a)+'</div><div class="ar-time-line"><div class="ar-time">'+fmt12(a.time).replace(/ (AM|PM)/,'<small> $1</small>')+'</div>'+alarmMissionBadge(a)+'</div><div class="ar-name">'+esc(a.name||'Alarm #'+(i+1))+'</div></div>'+
-      '<button class="switch'+(a.on?' on':'')+'" data-action="wakeToggle" data-i="'+i+'" role="switch" aria-checked="'+!!a.on+'" aria-label="Alarm on or off"></button></div>';}).join('')+'</div>';
+      '<button class="switch'+(a.on?' on':'')+'" data-action="wakeToggle" data-i="'+i+'" role="switch" aria-checked="'+!!a.on+'" aria-label="Alarm on or off"></button></div></div>';}).join('')+'</div>';
   return h+'</div>';
 }
 
@@ -2823,6 +3098,7 @@ function renderSheet(first){
       +'<label style="display:block;margin:12px 0 8px">3. Can this wait until your session ends at '+endAt+'?</label><div class="theme-seg wide">'+[['yes','Yes, it can wait'],['no','No, it can’t wait']].map(([v,l])=>'<button class="'+(SHEET.wait===v?'on':'')+'" data-action="exitWait" data-v="'+v+'">'+l+'</button>').join('')+'</div>'
       +(SHEET.err?'<p class="auth-err">'+esc(SHEET.err)+'</p>':'');
     foot='<button class="btn btn-primary btn-block" data-action="keepStudying">Keep studying</button><button class="link skip" data-action="exitReason">Check my reason</button>'; }
+  else if(SHEET.kind==='datepick'){const r=datePickSheet();title=r.title;content=r.content;foot=r.foot;}
   else if(SHEET.kind==='setup'){const r=setupSheet();title=r.title;content=r.content;foot=r.foot;}
   else if(SHEET.kind==='allSessions'){const r=allSessionsSheet();title=r.title;content=r.content;foot=r.foot;}
   else if(SHEET.kind==='allSubjects'){const r=allSubjectsSheet();title=r.title;content=r.content;foot=r.foot;}
@@ -3017,9 +3293,9 @@ function focusSheet(){
   c+='<div class="opt-row"><span class="k">Custom</span><div class="stepper"><button data-action="fDurStep" data-n="-15" aria-label="15 minutes less">−</button><b style="min-width:64px">'+hm(sh.goal)+'</b><button data-action="fDurStep" data-n="15" aria-label="15 minutes more">+</button></div></div></div>';
   c+='<div class="sh-sec"><div class="sh-label">Time of day</div><div class="theme-seg wide">'+SLOTS.map(b=>'<button class="'+(sh.block===b?'on':'')+'" data-action="fBlock" data-b="'+b+'">'+b+'</button>').join('')+'</div></div>';
   const [sm,bm]=rhythm(),lock=S.focus.lock;
-  c+='<div class="sh-sec focus-summary">'+(breakBudgetMin(sh.goal,[sm,bm])?ico('coffee')+breakBudgetMin(sh.goal,[sm,bm])+' min of break time inside this '+hm(sh.goal)+' session · reminder every '+sm+' min':ico('coffee')+'No breaks in this session')+'<br>'+(lock==='pin'?ico('lock')+'Strict lock — only Rexi Rise'+((S.focus.allowed||[]).length?' + '+S.focus.allowed.length+' allowed app'+(S.focus.allowed.length===1?'':'s'):''):lock==='block'?ico('ban')+S.focus.blocked.length+' app'+(S.focus.blocked.length===1?'':'s')+' blocked':ico('unlock')+'Phone lock is off')+' · <button class="link" data-action="focusSettings">Change</button></div>';
+  c+='<div class="sh-sec focus-summary">'+(breakBudgetMin(sh.goal,[sm,bm])?ico('coffee')+breakBudgetMin(sh.goal,[sm,bm])+' min of break time inside this '+hm(sh.goal)+' session · reminder every '+sm+' min':ico('coffee')+'No breaks in this session')+'<br>'+(lock==='pin'?ico('lock')+'Strict lock — only Strivo'+((S.focus.allowed||[]).length?' + '+S.focus.allowed.length+' allowed app'+(S.focus.allowed.length===1?'':'s'):''):lock==='block'?ico('ban')+S.focus.blocked.length+' app'+(S.focus.blocked.length===1?'':'s')+' blocked':ico('unlock')+'Phone lock is off')+' · <button class="link" data-action="focusSettings">Change</button></div>';
   if(IS_APP){const st=nativeStatus();if(st&&st.overlay===false)c+='<div class="note warn-note">To be sure you are brought back when a break ends, allow “Display over other apps”. <button class="link" data-action="fixPerm" data-w="overlay">Allow →</button></div>';if(st&&S.focus.silence!==false&&st.dndAccess===false)c+='<div class="note warn-note">To silence notifications while you study (calls still ring), allow Do Not Disturb access. <button class="link" data-action="fixPerm" data-w="dndaccess">Allow →</button></div>';}
-  if(IS_APP&&!blockerOn())c+='<div class="note warn-note">'+'Accessibility must be connected and working before you can start. If Android reports a malfunction, switch Rexi Rise off and on in Accessibility settings, then return here. <button class="link" data-action="fixPerm" data-w="accessibility">Turn it on →</button></div>';
+  if(IS_APP&&!blockerOn())c+='<div class="note warn-note">'+'Accessibility must be connected and working before you can start. If Android reports a malfunction, switch Strivo off and on in Accessibility settings, then return here. <button class="link" data-action="fixPerm" data-w="accessibility">Turn it on →</button></div>';
   return {title:'Start studying',content:c,foot:'<button class="btn btn-primary btn-block" data-action="fGo">'+svg('play',16)+'Start '+hm(sh.goal)+' session</button>'};
 }
 function appsSheet(){
@@ -3038,14 +3314,14 @@ function blockerOn(){if(!IS_APP)return false;try{return !!window.AndroidAlarm.bl
 function requireFocusAccessibility(){
   if(!IS_APP||blockerOn())return true;
   buzz('wrong');
-  ask('Accessibility is not ready','Rexi Rise must have a connected, working Accessibility service before a focus session can start. Open Accessibility settings and turn Rexi Rise on. If it is already on or Android says it is malfunctioning, turn it off and on again, then return and retry.','Open settings').then(ok=>{if(ok)try{window.AndroidAlarm.openSettings('accessibility');}catch(e){}});
+  ask('Accessibility is not ready','Strivo must have a connected, working Accessibility service before a focus session can start. Open Accessibility settings and turn Strivo on. If it is already on or Android says it is malfunctioning, turn it off and on again, then return and retry.','Open settings').then(ok=>{if(ok)try{window.AndroidAlarm.openSettings('accessibility');}catch(e){}});
   return false;
 }
 function startFocus(course,goalMin,block){
   if(!requireFocusAccessibility())return false;
   const now=Date.now(),[sm]=rhythm();
   S.active={id:uid(),course,block,goalMin,day:todayISO(),start:now,studyMs:0,state:'study',segStart:now,breakUntil:0,breakLen:0,nextSuggestMs:sm?sm*60000:0,goalHit:false,breaks:0,breakBudgetMs:breakBudgetMin(goalMin,rhythm())*60000,breakUsedMs:0,rhythm:rhythm().slice(),pausedMs:0,prompt:null,needLock:false,goalSeen:false};
-  if(!focusSync()){S.active=null;try{window.AndroidAlarm.focusStop();}catch(e){}toast('Accessibility is not ready. Reconnect Rexi Rise in Accessibility settings and retry.');return false;}
+  if(!focusSync()){S.active=null;try{window.AndroidAlarm.focusStop();}catch(e){}toast('Accessibility is not ready. Reconnect Strivo in Accessibility settings and retry.');return false;}
   save();FOCUS_OPEN=true;BREAK_PICK=false;closeSheet();renderFocus();
   
   playVoiceAlert('study_start');
@@ -3392,7 +3668,7 @@ function wkDots(){return M.need>1?'<div class="wk-dots">'+Array.from({length:M.n
 function wkScreen(t,fb){
   const bad=fb==='wrong',good=fb==='right',msg=M.msg?'<div class="wk-msg'+(bad?' bad':'')+'" role="status">'+esc(M.msg)+'</div>':'<div class="wk-msg" role="status"></div>';
   let h='<div class="overlay ring task wk-screen"><div class="wk" role="alertdialog" aria-label="Alarm mission">';
-  h+='<div class="wk-top"><button class="wk-x" data-action="missionBack" aria-label="Back to alarm">'+svg('x',18,2.4)+'</button><div class="wk-brand">Rexi Rise</div><span class="wk-x-sp"></span></div>';
+  h+='<div class="wk-top"><button class="wk-x" data-action="missionBack" aria-label="Back to alarm">'+svg('x',18,2.4)+'</button><div class="wk-brand">Strivo</div><span class="wk-x-sp"></span></div>';
   if(SPOKEN(t.type)){
     const isB=t.type==='bible',tag=isB?(t.step==='nlt'?'<div class="wk-tag">✓ '+(t.mine?'Verse':'NKJV')+' done · now in the NLT</div>':''):'';
     const head=isB?esc(t.ref)+(t.mine?'':t.step==='nlt'?' · NLT':' · NKJV'):'Affirmation';
@@ -3455,7 +3731,7 @@ function renderTask(t){
         :t.step==='nlt'?'<div class="nlt-tag">✓ '+(t.mine?'Verse':'NKJV')+' done · Now say it in the NLT</div><div class="verse">'+spokenTextHTML(t)+'</div><div class="vref">'+esc(t.ref)+' (NLT)</div><div class="nlt-credit">NLT © Tyndale House Foundation. Used by permission.</div>'
         :'<div class="verse">'+spokenTextHTML(t)+'</div><div class="vref">'+esc(t.ref)+(t.mine?'':' (NKJV)')+'</div>';
       if(canSpeak())h+='<button class="btn btn-primary mic'+(t.listening?' on':'')+'" data-action="speak">'+(t.listening?ico('mic',18)+'Listening… say it now':ico('mic',18)+'Tap, then say it out loud')+'</button>'+((M.micFails|0)>=3?'<button class="link-light" data-action="noMic">Mic not working? Solve math instead</button>':'');
-      else h+='<p class="mhint">Rexi Rise needs your microphone to hear you.</p><button class="btn btn-primary mic" data-action="allowMic">'+ico('mic',18)+'Allow microphone</button><button class="link-light" data-action="noMic">Can’t use the mic? Solve math instead</button>';
+      else h+='<p class="mhint">Strivo needs your microphone to hear you.</p><button class="btn btn-primary mic" data-action="allowMic">'+ico('mic',18)+'Allow microphone</button><button class="link-light" data-action="noMic">Can’t use the mic? Solve math instead</button>';
       break;
     case 'memory':
       if(t.phase==='show')h+='<div class="mem">'+t.digits.split('').join('<span></span>')+'</div><div class="membar"><i style="animation-duration:'+t.showMs+'ms"></i></div><p class="mhint">Memorise this number…</p>';
@@ -3479,8 +3755,8 @@ function drawAlarm(fb){
   const now=new Date(),clock=fmt12(pad2(now.getHours())+':'+pad2(now.getMinutes()));
   if(!M||M.phase!=='task'){
     const done=M&&M.phase==='done';
-    let r='<div class="overlay ring"><div class="ring-wrap" role="alertdialog" aria-label="Alarm"><div class="ring-top"><div class="ring-brand">Rexi Rise</div><div class="ring-clock">'+clock+'</div><div class="ring-title">'+esc(done?'':(info.title||'Alarm'))+'</div></div>';
-    r+='<div class="ring-mid">'+mascot(done?'happy':'sleepy',done?150:132)+'<div class="ring-msg">'+(done?'<b>Alarm turned off!</b>':M?introText(M.cfg.type==='random'?M.cfg:Object.assign({},M.cfg,{type:M.task?M.task.type:M.cfg.type}),M.need):'<b>'+esc(info.body||'Time to get up')+'</b>')+'</div>'+(done?'<div class="ring-sub">'+esc(doneLine())+'</div>':'')+'</div><div class="ring-bot">';
+    let r='<div class="overlay ring"><div class="ring-wrap" role="alertdialog" aria-label="Alarm"><div class="ring-top"><div class="ring-brand">Strivo</div><div class="ring-clock">'+clock+'</div><div class="ring-title">'+esc(done?'':(info.title||'Alarm'))+'</div></div>';
+    r+='<div class="ring-mid"><div class="ring-logo'+(done?' done':'')+'">'+((document.querySelector('.top .logo')||{}).innerHTML||'')+'</div>'+'<div class="ring-msg">'+(done?'<b>Alarm turned off!</b>':M?introText(M.cfg.type==='random'?M.cfg:Object.assign({},M.cfg,{type:M.task?M.task.type:M.cfg.type}),M.need):'<b>'+esc(info.body||'Time to get up')+'</b>')+'</div>'+(done?'<div class="ring-sub">'+esc(doneLine())+'</div>':'')+'</div><div class="ring-bot">';
     if(done)r+='<button class="btn ring-btn" data-action="finishAlarm">Continue</button>';
     else if(M)r+='<button class="btn ring-btn" data-action="startMission">Start Mission</button>';
     else r+='<button class="btn ring-btn" data-action="stopAlarm">Stop</button>';
@@ -3728,7 +4004,7 @@ function syncNative(){
     });
   }
   const ex=alarmExtras();alarms.forEach(x=>{x.vibrate=ex.vibrate;x.volume=ex.volume;});
-  const focusQuote={on:S.dailyQuote!==false,hour:7,minute:0,name:(S.name||'').trim(),quotes:QUOTES};
+  const focusQuote={on:S.dailyQuote!==false,hour:7,minute:0,times:[[7,0],[18,30]],name:(S.name||'').trim(),quotes:QUOTES};
   try{window.AndroidAlarm.setSchedule(JSON.stringify({alarms,snoozeMax:2,focusQuote}));}catch(e){}
 }
 function testAlarm(a){
@@ -3754,12 +4030,12 @@ function exportCalendar(){
     const length=60;
     const subj=(S.tt[d+'|'+slot]||'').trim();
     const icsEsc=s=>s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
-    events.push(['BEGIN:VEVENT','UID:rexi-planner-'+d+'-'+slot+'@rexi-planner.netlify.app','DTSTAMP:'+stamp,'DTSTART:'+startStr,'DURATION:PT'+length+'M','RRULE:FREQ=WEEKLY;BYDAY='+ICS_DAY[DAYS[di2]],'SUMMARY:'+icsEsc('Study: '+(subj||slot+' block')),'DESCRIPTION:'+icsEsc('From Rexi Rise'),
+    events.push(['BEGIN:VEVENT','UID:rexi-planner-'+d+'-'+slot+'@rexi-planner.netlify.app','DTSTAMP:'+stamp,'DTSTART:'+startStr,'DURATION:PT'+length+'M','RRULE:FREQ=WEEKLY;BYDAY='+ICS_DAY[DAYS[di2]],'SUMMARY:'+icsEsc('Study: '+(subj||slot+' block')),'DESCRIPTION:'+icsEsc('From Strivo'),
       'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('Study time: '+(subj||slot+' block')),'TRIGGER:PT0M','END:VALARM',
       'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('Study in 10 minutes: '+(subj||slot+' block')),'TRIGGER:-PT10M','END:VALARM','END:VEVENT'].join('\r\n'));
   });});
   if(!events.length){toast('Add start times to your timetable first');set({activeTab:'plan',planTab:'timetable'});return;}
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rexi//Rexi Rise//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Study timetable',...events,'END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rexi//Strivo//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Study timetable',...events,'END:VCALENDAR'].join('\r\n');
   downloadFile('study-timetable.ics',ics,'text/calendar');
   toast(events.length+' study block'+(events.length===1?'':'s')+' ready \u2014 open the file to add them');
 }
@@ -3779,15 +4055,18 @@ document.addEventListener('input',e=>{
   if(t.id==='fOther'&&SHEET){SHEET.other=t.value;const sg=$('#fSug');if(sg)sg.innerHTML=fSugHTML(t.value);return;}
   if(t.id==='appQ'&&SHEET){SHEET.q=t.value;const pos=t.selectionStart;renderSheet();const n=$('#appQ');if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(e){}}return;}
   if(!b)return;
-  if(b==='course'){const i=+t.dataset.i,f=t.dataset.f;S.courses[i][f]=t.value;save();refreshCourse(i);if(f!=='exam'){clearTimeout(refreshOverall._t);refreshOverall._t=setTimeout(refreshOverall,250);}}
+  if(b==='course'){const i=+t.dataset.i,f=t.dataset.f;S.courses[i][f]=t.value;save();}
   else if(b==='cell'){S.tt[S.selectedDay+'|'+t.dataset.slot]=t.value;save();}
   else if(b==='field'){S[t.dataset.f]=t.value;save();}
   else if(b==='draft'){if(SHEET&&SHEET.draft)SHEET.draft[t.dataset.f]=t.value;}
   else if(b==='vol'){AP().volume=+t.value;const v=$('#volTxt');if(v)v.textContent=t.value+'%';save();}
+  else if(b==='term'){S.term[t.dataset.f]=t.value;save();}
+  else if(b==='ev'){const ev=S.term.events[+t.dataset.i];if(ev){ev[t.dataset.f]=t.value;save();}}
   else if(b==='q'){const q=S.questions[+t.dataset.i];if(q){q[t.dataset.f]=t.value;save();}}
 });
 document.addEventListener('change',e=>{
-  const t=e.target;if(t.dataset.bind!=='time')return;
+  const t=e.target;if(t.dataset.bind==='term'||t.dataset.bind==='ev'){setTimeout(render,0);return;}
+  if(t.dataset.bind!=='time')return;
   const slot=t.dataset.slot,v=t.value,r=RANGE[slot],k=S.selectedDay+'|'+slot;
   if(v&&!inRange(slot,v)){toast(slot+' times are '+r.label);t.value=S.ttTime[k]||'';return;}
   if(v)S.ttTime[k]=v;else delete S.ttTime[k];
@@ -3804,13 +4083,13 @@ document.addEventListener('click',e=>{
     /* navigation */
     case 'planTab':set({planTab:el.dataset.t});break;
     case 'homeTab':set({homeTab:el.dataset.t});break;
-    case 'toggleQuote':set({dailyQuote:S.dailyQuote===false});toast(S.dailyQuote!==false?'Daily focus is on — see you at 7:00 AM':'Daily focus notification off');break;
+    case 'toggleQuote':set({dailyQuote:S.dailyQuote===false});toast(S.dailyQuote!==false?'Daily focus is on: 7:00 AM and 6:30 PM':'Daily focus notification off');break;
     case 'tourNext':TOUR_I=Math.min(COACH.length-1,TOUR_I+1);renderTour();break;
     case 'tourDone':TOUR_I=0;closeTour();set({toured:true,homeTab:'study'});if(IS_APP&&!S.setupSeen&&setupLeft()){S.setupSeen=true;save();setTimeout(()=>openSheet({kind:'setup'}),400);}break;
     case 'tab':set({activeTab:el.dataset.tab,prevTab:S.activeTab==='settings'?S.prevTab:S.activeTab});scrollTo(0,0);break;
     /* courses */
     case 'addCourse':S.courses.push({id:uid(),code:'',title:'',goal:'',grade:'',diff:'',exam:''});set({});setTimeout(()=>{const ins=document.querySelectorAll('[data-f="title"]');const last=ins[ins.length-1];if(last)last.focus();},30);break;
-    case 'rmCourse':{const c=S.courses[i];const go=()=>{const k=S.courses.indexOf(c);if(k>=0){S.courses.splice(k,1);set({});}};if(c.title||c.code||c.goal||c.grade)ask('Remove '+(c.title||c.code||'this course')+'?','','Remove',true).then(ok=>ok&&go());else go();break;}
+    case 'rmCourse':{const c=S.courses[i];const go=()=>{const k=S.courses.indexOf(c);if(k>=0){S.courses.splice(k,1);set({});}};if(c.title||c.code)ask('Remove '+(c.title||c.code||'this course')+'?','','Remove',true).then(ok=>ok&&go());else go();break;}
     case 'diff':S.courses[i].diff=S.courses[i].diff===el.dataset.d?'':el.dataset.d;set({});break;
     /* timetable */
     case 'day':set({selectedDay:el.dataset.d});break;
@@ -3870,6 +4149,8 @@ document.addEventListener('click',e=>{
     case 'backup':backup();break;
     case 'authGo':grab();AV.screen=el.dataset.s;AV.err='';AV.msg='';AV.show=false;renderAuth();{const f=document.querySelector('#auth .auth-in');if(f&&AV.screen!=='start')setTimeout(()=>f.focus(),50);}break;
     case 'authSubmit':authSubmit();break;
+    case 'authPreview':AV={screen:'start',busy:false,err:'',msg:'',name:'',email:'',show:false,preview:true};if(SHEET)closeSheet();render();scrollTo(0,0);break;
+    case 'authClose':AV.preview=false;AV.err='';AV.screen='start';closeAuth();render();break;
     case 'authGoogle':authGoogle();break;
     case 'authEye':{grab();const pv=(document.getElementById('aPass')||{}).value||'';AV.show=!AV.show;renderAuth();const pe=document.getElementById('aPass');if(pe){pe.value=pv;pe.focus();}break;}
     case 'syncNow':syncNow();break;
@@ -3889,6 +4170,20 @@ document.addEventListener('click',e=>{
     case 'alarmDelInactive':{ALARM_MENU=false;render();const n=S.wakeAlarms.filter(a=>!a.on).length;if(!n)break;ask('Delete '+n+' inactive alarm'+(n===1?'':'s')+'?','Alarms that are switched off will be removed. Active alarms stay.','Delete',true).then(ok=>{if(!ok)return;set({wakeAlarms:S.wakeAlarms.filter(a=>a.on)});toast(n+' inactive alarm'+(n===1?'':'s')+' deleted');});break;}
     case 'editAlarmName':{const name=$('#alarmName');if(name){name.focus();name.select();}}break;
     case 'editAlarm':editAlarm(i);break;
+    case 'dpOpen':{const tg={t:el.dataset.t,f:el.dataset.f,i:el.dataset.i!=null?+el.dataset.i:null},cur=dpGet(tg);
+      const base=cur||(tg.t==='term'&&tg.f!=='start'&&S.term.start?(tg.f==='examsEnd'&&S.term.exams?S.term.exams:S.term.start):todayISO());
+      openSheet({kind:'datepick',tgt:tg,sel:cur,ym:base.slice(0,7),label:tg.t==='term'?DP_LABEL[tg.f]:((S.term.events[tg.i]||{}).name||'Key date')});break;}
+    case 'dpNav':{const[y,m]=SHEET.ym.split('-').map(Number),d=new Date(y,m-1+(+el.dataset.n),1);SHEET.ym=d.getFullYear()+'-'+pad2(d.getMonth()+1);renderSheet();break;}
+    case 'dpToday':SHEET.ym=todayISO().slice(0,7);renderSheet();break;
+    case 'dpPick':dpSet(SHEET.tgt,el.dataset.d);SHEET=null;closeSheet();render();break;
+    case 'dpClear':dpSet(SHEET.tgt,'');SHEET=null;closeSheet();render();break;
+    case 'openTimetable':set({activeTab:'plan',planTab:'timetable'});scrollTo(0,0);break;
+    case 'openCal':set({activeTab:'plan',planTab:'calendar'});scrollTo(0,0);break;
+    case 'addEv':S.term.events.push({id:uid(),name:'',date:''});set({});setTimeout(()=>{const ins=document.querySelectorAll('.ev-name');const l=ins[ins.length-1];if(l)l.focus();},30);break;
+    case 'rmEv':{const ev=S.term.events[i];const go=()=>{const k=S.term.events.indexOf(ev);if(k>=0){S.term.events.splice(k,1);set({});}};if(ev&&(ev.name||ev.date))ask('Remove '+(ev.name||'this date')+'?','','Remove',true).then(ok=>ok&&go());else go();break;}
+    case 'bellTap':set({activeTab:'alarms'});scrollTo(0,0);break;
+    case 'swDelAlarm':{const a=S.wakeAlarms[i];if(!a)break;ask('Delete this alarm?',fmt12(a.time)+(a.name?' · '+a.name:'')+' won’t ring again.','Delete',true).then(ok=>{if(!ok||S.wakeAlarms[i]!==a)return;S.wakeAlarms.splice(i,1);set({});toast('Alarm deleted');});break;}
+    case 'swDelSession':{const s=S.sessions.find(x=>String(x.id||x.start)===el.dataset.id);if(!s)break;ask('Delete this session?',hm(s.studyMin)+' of '+s.course+' will be removed from your totals.','Delete',true).then(ok=>{if(ok)deleteProgressSessions([s]);});break;}
     case 'wakeToggle':S.wakeAlarms[i].on=!S.wakeAlarms[i].on;if(S.wakeAlarms[i].on&&S.wakeAlarms[i].repeat==='once')S.wakeAlarms[i].onceAt=nextOnceAt(S.wakeAlarms[i].time);set({});if(S.wakeAlarms[i]&&S.wakeAlarms[i].on)toast('Alarm on · '+(S.wakeAlarms[i].repeat==='once'?onceText(S.wakeAlarms[i]):fmt12(S.wakeAlarms[i].time)+' · '+daysSummary(S.wakeAlarms[i].days)));else toast('Alarm off');break;
     case 'openQuestions':openSheet({kind:'questions',prev:SHEET&&SHEET.kind!=='questions'?SHEET:null});break;
     case 'closeSheet':closeSheet();break;
@@ -3957,7 +4252,24 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- backup ---------- */
-function backup(){downloadFile('rexi-rise-backup-'+todayISO()+'.json',JSON.stringify(S,null,2),'application/json');if(!IS_APP)toast('Backup downloaded');}
+/* ---------- swipe a row left to reveal Edit / Delete ---------- */
+(()=>{
+  const W=r=>{const a=r.previousElementSibling;return a?a.offsetWidth:150;};let g=null,sup=0;
+  const setX=(r,x,anim)=>{r.style.transition=anim?'transform .26s cubic-bezier(.2,.8,.2,1)':'none';r.style.transform=x?'translateX('+x+'px)':'';if(x<0)r.setAttribute('data-open','');else r.removeAttribute('data-open');};
+  const closeAll=keep=>document.querySelectorAll('.sw-row[data-open]').forEach(r=>{if(r!==keep)setX(r,0,true);});
+  document.addEventListener('pointerdown',e=>{const r=e.target.closest('.sw-row');if(!e.target.closest('.sw-acts'))closeAll(r);if(!r)return;
+    g={r,x:e.clientX,y:e.clientY,base:r.hasAttribute('data-open')?-W(r):0,dir:null,dx:0,id:e.pointerId};},{passive:true});
+  document.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
+    if(!g.dir){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;g.dir=Math.abs(dx)>Math.abs(dy)?'h':'v';}
+    if(g.dir!=='h')return;g.dx=dx;const w=W(g.r);let x=Math.min(0,g.base+dx);if(x<-w)x=-w-(-w-x)*.3;setX(g.r,x,false);},{passive:true});
+  const end=()=>{if(!g)return;const t=g;g=null;if(t.dir!=='h')return;sup=Date.now();const w=W(t.r);setX(t.r,t.base+t.dx<-w/2?-w:0,true);};
+  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+  document.addEventListener('click',e=>{
+    if(Date.now()-sup<350&&e.target.closest('.sw')){e.stopPropagation();e.preventDefault();return;}
+    const r=e.target.closest('.sw-row');if(r&&r.hasAttribute('data-open')&&!e.target.closest('.switch')){e.stopPropagation();e.preventDefault();setX(r,0,true);}
+  },true);
+})();
+function backup(){downloadFile('strivo-backup-'+todayISO()+'.json',JSON.stringify(S,null,2),'application/json');if(!IS_APP)toast('Backup downloaded');}
 function restore(){
   const inp=document.createElement('input');inp.type='file';inp.accept='application/json,.json';
   inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!Array.isArray(o.courses))throw 0;const modern=Object.prototype.hasOwnProperty.call(o,'wakeAlarms')||Object.prototype.hasOwnProperty.call(o,'focus')||o.courses.some(c=>c&&Object.prototype.hasOwnProperty.call(c,'diff'));const restored=modern?Object.assign(defaults(),o):migrateV3(o);restored.activeTab='settings';localStorage.setItem(KEY,JSON.stringify(restored));clearTimeout(saveT);S=restored;syncNative();location.reload();}catch(e){toast('That file isn’t a planner backup');}};r.readAsText(f);};
@@ -3990,6 +4302,7 @@ function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.i
     return;
   }
   applyTheme();
+  if(document.getElementById('splash')){document.body.classList.add('boot');setTimeout(()=>document.body.classList.remove('boot'),3200);}
   focusBoot();
   // Swipe left / right to move between side-by-side tabs: Home (Study · Alarms · Schedule),
   // Plan (Timetable · Courses) and, in the alarm editor, Scheduled · One-time.
@@ -3998,7 +4311,7 @@ function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.i
       if(ASK||FOCUS_OPEN||document.getElementById('tour')||t.closest('input,textarea,select,.wheel,[data-noswipe],nav,header'))return null;
       if(SHEET)return SHEET.kind==='alarm'&&t.closest('#sheet .sheet-body')?'repeat':null;
       if(!t.closest('#main'))return null;
-      return S.activeTab==='home'?'home':S.activeTab==='plan'?'plan':null;};
+      return S.activeTab==='plan'?'plan':null;};
     document.addEventListener('touchstart',e=>{zone=e.touches.length===1?zoneOf(e.target):null;
       for(let n=e.target;zone&&n&&n!==document.body;n=n.parentElement)if(n.scrollWidth>n.clientWidth+2&&/auto|scroll/.test(getComputedStyle(n).overflowX))zone=null;
       const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();},{passive:true});
@@ -4006,7 +4319,7 @@ function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.i
       if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-st>700)return;
       const step=(order,cur)=>{const i=Math.max(0,order.indexOf(cur)),j=i+(dx<0?1:-1);return j>=0&&j<order.length?order[j]:null;};
       if(z==='home'){const n=step(['study','alarms','blocks'],S.homeTab||'study');if(n)set({homeTab:n});}
-      else if(z==='plan'){const n=step(['timetable','courses'],S.planTab||'timetable');if(n)set({planTab:n});}
+      else if(z==='plan'){const n=step(['timetable','courses','calendar'],S.planTab||'timetable');if(n)set({planTab:n});}
       else if(z==='repeat'&&SHEET&&SHEET.draft){const d=SHEET.draft,n=step(['scheduled','once'],d.repeat||'scheduled');if(n){d.repeat=n;renderSheet();const c=$('#sheet .once-card')||$('#sheet .days-card');if(c)c.classList.add(dx<0?'from-r':'from-l');}}
     },{passive:true});
   })();

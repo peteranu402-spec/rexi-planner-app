@@ -328,11 +328,16 @@ public class AlarmBridge {
             }
             o.put("exact", exact);
 
-            boolean fullScreen = true;
+            boolean fsi = true;
             if (Build.VERSION.SDK_INT >= 34 && nm != null) {
-                fullScreen = nm.canUseFullScreenIntent();
+                fsi = nm.canUseFullScreenIntent();
             }
-            o.put("fullScreen", fullScreen);
+            o.put("fsi", fsi);
+            // Android 14+ often switches "full-screen alerts" back off for apps installed outside Google Play
+            // (for example after each new APK update). The ringing service also opens the alarm screen itself,
+            // which Android allows when "Display over other apps" is on, so either one is enough for the
+            // alarm to take over the lock screen. Only warn when both are off.
+            o.put("fullScreen", fsi || Settings.canDrawOverlays(activity));
 
             PowerManager pm = activity.getSystemService(PowerManager.class);
             o.put("battery", pm == null || pm.isIgnoringBatteryOptimizations(activity.getPackageName()));
@@ -374,7 +379,7 @@ public class AlarmBridge {
         return o.toString();
     }
 
-    /** Guided setup: a short hint (e.g. "Turn on Rexi Rise, then press Back") shown as the settings page opens. */
+    /** Guided setup: a short hint (e.g. "Turn on Strivo, then press Back") shown as the settings page opens. */
     @JavascriptInterface
     public void openSettingsHint(final String which, final String hint) {
         activity.runOnUiThread(() -> {
@@ -412,7 +417,7 @@ public class AlarmBridge {
             } else if ("exact".equals(which) && Build.VERSION.SDK_INT >= 31) {
                 i = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + pkg));
             } else if ("accessibility".equals(which)) {
-                // Newer Android can open Rexi Rise's own accessibility page instead of the long list.
+                // Newer Android can open Strivo's own accessibility page instead of the long list.
                 Intent d = new Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS");
                 d.putExtra(Intent.EXTRA_COMPONENT_NAME, new ComponentName(activity, FocusBlockService.class).flattenToString());
                 i = d.resolveActivity(activity.getPackageManager()) != null ? d : new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
